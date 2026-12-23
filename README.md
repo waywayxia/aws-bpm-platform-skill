@@ -4,7 +4,22 @@
 
 ## 安装
 
-使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。也可让支持 GitHub 安装的技能安装器选择仓库根目录 `.`，指定安装名 `aws-bpm-platform`。若目标存在，先比较本地改动，避免覆盖自定义内容。
+使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。使用 Git 稀疏检出的安装器若选择 `--path .`，可能只得到根文件。推荐用以下完整检出方式，在仓库外执行。若目标存在，先比较本地改动，避免覆盖自定义内容。
+
+```bash
+set -e
+stage=$(mktemp -d)
+git clone --depth 1 --branch v0.2.1 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
+cd "$stage/repo"
+python3 scripts/validate.py
+dest="${CODEX_HOME:-$HOME/.codex}/skills/aws-bpm-platform"
+mkdir -p "$(dirname "$dest")"
+mkdir "$dest"
+git archive HEAD | tar -x -C "$dest"
+python3 "$dest/scripts/validate.py"
+```
+
+安装后应能看到 `references/INDEX.md`、两套 `tools.json` 和 `scripts/check_tools.py`。已有安装时请保留本地修改，避免直接覆盖。平台地址和会话由本机运行环境维护。
 
 ## 连接 Java 和 MCP
 
