@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = {
     'model-read': ['model_list', 'model_discover'],
+    'modeling-7': ['model_list','model_discover','model_impact','model_plan','model_validate','model_apply',
+                   'describe_form','describe_process','list_process_versions','create_process_draft',
+                   'dictionary_get','dictionary_create','form_configure_key_dictionary','form_configure_grid_dictionary'],
     'model-change': ['model_list', 'model_discover', 'model_plan', 'model_validate', 'model_apply'],
     'flow': ['check_start_permission', 'start_process_instance', 'list_my_tasks', 'complete_task', 'get_process_status'],
     'runtime': ['form_runtime_get','form_runtime_save','form_grid_list','form_grid_save','form_grid_remove','dw_query'],

@@ -19,7 +19,8 @@ def check(path, version):
         return 'CHECK_VERSIONS'
     if version == '63ga':
         return 'USE_63_GUIDE'
-    if not all((path/name).is_file() for name in ('python/examples/doctor_7.py','python/uv.lock',
+    if not all((path/name).is_file() for name in ('python/examples/doctor_7.py','python/uv.lock','python/examples/instance_7.py',
+            'python/examples/check_instance_7.py','7平台业务账号.command',
             'python/examples/upgrade_7.py','7平台首次安装.command','dist/aws7/1.0.4/'+APP)):
         return 'GET_71_KIT'
     if not os.access(path/'python/.venv/bin/python',os.X_OK):
@@ -32,7 +33,10 @@ if __name__ == '__main__':
     parser.add_argument('--version',choices=['63ga','7ga'],required=True)
     parser.add_argument('--runtime',type=Path)
     args = parser.parse_args()
-    path = args.runtime or Path(os.getenv('AWS_BPM_RUNTIME') or ROOT.parent/'aws-bpm-platform-mcp')
+    from prepare_runtime import DEFAULT
+    sibling = ROOT.parent/'aws-bpm-platform-mcp'
+    inferred = DEFAULT if args.version == '7ga' and DEFAULT.exists() else sibling
+    path = args.runtime or Path(os.getenv('AWS_BPM_RUNTIME') or inferred)
     try:
         state = check(path, args.version)
     except (OSError, ValueError):

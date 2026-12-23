@@ -2,16 +2,33 @@
 
 ## 本机环境检查
 
-在 Skill 根目录执行下列命令。`--runtime` 指向已审核的运行包目录，省略时先查 `AWS_BPM_RUNTIME`，再找与 Skill 同级的 `aws-bpm-platform-mcp`。离线检查只读文件，不执行目标目录中的程序，不读取口令，不联系平台。
+在 Skill 根目录执行下列命令。`--runtime` 指向已审核的运行包目录，省略时先查 `AWS_BPM_RUNTIME`，7.1GA 再找版本化运行目录，最后查与 Skill 同级的 `aws-bpm-platform-mcp`。离线检查只读文件，不执行目标目录中的程序，不读取口令，不联系平台。
 
 ```sh
 python3 scripts/check_environment.py --version 7ga --runtime /path/to/aws-bpm-platform-mcp
 ```
 
-- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.1)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
+- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.2)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
 - `CHECK_UV`、`SYNC_PYTHON` 时在目标环境准备 uv 和 Python 3.11+，进入运行包 `python` 目录执行 `uv sync --locked`。依赖安装需要正常的包源或本地缓存。
 - `RUN_DOCTOR` 时从运行包根目录执行 `python/.venv/bin/python -E -s python/examples/doctor_7.py`。`FILES_ONLY` 仅表明安装介质和实例目录匹配。核对实例及授权后，追加 `--live`，使用已登记的本实例钥匙串核对管理员环境、发布清单和只读 stdio。`READY` 仅确认独立进程，仍须核对宿主连接的 `tools/list`。
 - `INSTALL_AVAILABLE` 时使用运行包内的首次安装向导。`CHECK_KEYCHAIN` 由用户在本人终端登记，不能借用其他实例凭据。`CHECK_RELEASE_HISTORY` 先核对历史记录，确认首次发布后才可继续初始化。`UPGRADE_AVAILABLE` 在用户已授权的升级范围内按下文执行。`CHECK_UPGRADE_SNAPSHOT` 或其他 `CHECK_*` 先核实原因，禁止重复提交或全量覆盖。
+
+## 自动准备运行包
+
+只有在用户要求准备或使用本机 7.1GA 运行环境且缺包时，才执行[准备脚本](../scripts/prepare_runtime.py)。需要 Python 3.11+、uv 和拥有私有 MCP 仓库读取权限的 gh 登录。仅支持 macOS。使用现有安装先比对版本，不改写开发仓库和自定义配置。
+
+```sh
+python3 scripts/prepare_runtime.py
+python3 scripts/check_environment.py --version 7ga
+```
+
+按固定标签 v0.1.2 下载一体包，核对内置 SHA-256、目录和 50 项清单，保存在 `~/.local/share/aws-bpm-platform/v0.1.2/aws-bpm-platform-mcp`，然后执行 `uv sync --locked`。如果已有发行 ZIP，传 `--archive <文件>` 可跳过 GitHub 下载。`--dest` 指定独立目录，之后检查命令须配套 `--runtime`。`LOCAL_CHANGES` 时保留原目录，改用另一个空目录。摘要不符时停止，不更新预期值迁就未知介质。运行包准备完成不表示已登录、已部署或已添加宿主配置。
+
+## 选择实例身份
+
+进入运行包目录，读 `docs/channels-7.md` 以及 `config/stdio.example.toml`。先运行 `python/.venv/bin/python -E -s python/examples/check_instance_7.py --modeling` 只读检查。正式建模使用独立 `instance_7.py --modeling` 进程，复用该实例已登记的管理身份。14 项建模工具不含应用管理、组织、任务办理或授权，执行写入前核对目标与业务范围。
+
+普通账号由用户在 `7平台业务账号.command` 中本人交互登记。检查使用 `check_instance_7.py --business <别名>`，正式连接使用 `instance_7.py --business <别名>`。多个办理人各用单独的宿主连接和进程，先查本人待办再操作，不在任务参数中切换用户。缺少登记时不得猜口令、借用管理员或覆盖平台引导。当前机器上能启动通道与当前宿主已经配置工具是两项不同检查。
 
 ## 先判断可用层级
 
