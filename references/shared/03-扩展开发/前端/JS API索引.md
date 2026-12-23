@@ -2,14 +2,14 @@
 
 > **版本前提**：本文面向 **> 6.4.2 的 Vue + `formApi` 体系**。
 > 目标平台是 **6.3GA–6.4.2**（含 6.4.2）时不要用本文的方法名，改用
-> [6.3GA表单前端.md](./6.3GA表单前端.md)：那一区间是 HTML + jQuery + AWSUI，
+> [6.3GA表单前端.md](../../../63ga/03-扩展开发/前端/6.3GA表单前端.md)：那一区间是 HTML + jQuery + AWSUI，
 > 事件靠 `formOnload` / `BO_表名_*` 约定函数名挂载，两者不兼容。
 
 AWS PaaS 前端 API 不是一套可在任意页面通用的全局函数。Agent 编写脚本前必须先判断代码运行在表单、数据视图、门户还是数据大屏，再选择对应的 API 对象；模块名称相同不代表对象可以跨场景混用。
 
 本文是选型和方法速查入口，不复制官方的全部参数对象。实现复杂对话框、子表操作或页面跳转前，应继续打开文末对应的官方方法页核对目标版本签名。
 
-需要修改组件自身配置属性，而不是取值、赋值、只读、隐藏或必填状态时，参见 [表单组件运行时属性.md](./表单组件运行时属性.md)。这部分官网未提供 API，必须使用已验证的项目实测写法。
+需要修改组件自身配置属性，而不是取值、赋值、只读、隐藏或必填状态时，参见 [表单组件运行时属性.md](表单组件运行时属性.md)。这部分官网未提供 API，必须使用已验证的项目实测写法。
 
 ## 1. 先判断运行场景
 
@@ -55,7 +55,7 @@ window.DataVApi.feedback.info("刷新完成");
 
 先用 `isExist()` 再调用其他方法；字段不存在时继续调用会产生空指针错误。change 事件中，列表、关联选择、关联查询、树表选择、分类选择和关联任务等字段的 `getVal()` 可能仍是旧值，应以 `eventContext.value` 取得变化后的值。
 
-官网方法清单之外，项目实测中大部分字段组件可通过 `formApi.ui("字段名").getInstance()` 取得 Vue 组件实例，再通过实例的 `$.vnode.el` 或 `$el` 定位 DOM。PC 使用 Element Plus，移动端使用 Vant，实例和 DOM 结构不可跨端照搬。完整约束见 [表单组件运行时属性.md](./表单组件运行时属性.md)。
+官网方法清单之外，项目实测中大部分字段组件可通过 `formApi.ui("字段名").getInstance()` 取得 Vue 组件实例，再通过实例的 `$.vnode.el` 或 `$el` 定位 DOM。PC 使用 Element Plus，移动端使用 Vant，实例和 DOM 结构不可跨端照搬。完整约束见 [表单组件运行时属性.md](表单组件运行时属性.md)。
 
 `setVal()` 的 `isChange` 与 `isEmit` 会影响事件和联动链，不能默认全部开启。在当前字段 change 事件里回写自身时，官方示例使用延迟且关闭再次触发，防止递归：
 
@@ -291,15 +291,15 @@ const readonly = formApi.context.formController.get().value.security.readonly;
 
 ## 2026-12-10本机7表单事件运行补充
 
-字段/子表原生事件、精确上下文和MCP参数已在[7事件与权限专题](../../mcp/7平台表单事件与权限建模.md)整理。实测PC AjaxTable的removeData API不经过工具条removeDataBefore/After；删除后事件的缓存可能仍含已删行；顶层草稿保存不保证触发子表saveDataBefore，独立grid.saveData可触发；原生保存回调也可能在保存前拒绝时调用。关键业务校验放表单beforeFormSave并catch异步失败后return false，后端继续重验。不能根据方法名推断调用完成或持久化成功。
+字段/子表原生事件、精确上下文和MCP参数已在[7事件与权限专题](../../../7ga/mcp/7平台表单事件与权限建模.md)整理。实测PC AjaxTable的removeData API不经过工具条removeDataBefore/After；删除后事件的缓存可能仍含已删行；顶层草稿保存不保证触发子表saveDataBefore，独立grid.saveData可触发；原生保存回调也可能在保存前拒绝时调用。关键业务校验放表单beforeFormSave并catch异步失败后return false，后端继续重验。不能根据方法名推断调用完成或持久化成功。
 
 
 ## 数据窗口全局脚本的独立注入（7.1GA 试点）
 
-如多个数据窗口都需要加载同一组 JS，不建议复制到每个视图的用户扩展脚本。可使用独立应用监听 `CLIENT_DW_PORTAL`，在原生页面返回的 `</head>` 前补充启动脚本，再调用 `window.DWApi.api.loadJS(url, callback)`。脚本地址从应用参数 `DW_GLOBAL_JS_URLS` 读取，多个地址按换行、逗号或分号分隔。实现样例见 [`通用脚手架/aws7/com.awspaas.user.apps.dwglobalassets`](../../通用脚手架/aws7/com.awspaas.user.apps.dwglobalassets/README.md)。
+如多个数据窗口都需要加载同一组 JS，不建议复制到每个视图的用户扩展脚本。可使用独立应用监听 `CLIENT_DW_PORTAL`，在原生页面返回的 `</head>` 前补充启动脚本，再调用 `window.DWApi.api.loadJS(url, callback)`。脚本地址从应用参数 `DW_GLOBAL_JS_URLS` 读取，多个地址按换行、逗号或分号分隔。实现样例见 `通用脚手架/aws7/com.awspaas.user.apps.dwglobalassets`（未随包提供）。
 
 该方案只改写页面 HTML，不修改数据窗口模型、SQL 或数据接口；必须限制为受信任的静态地址，并在目标环境验证 CSP、跨域策略和页面运行时是否已创建 `window.DWApi`。本轮已编译打包，尚未安装到服务做浏览器实测。
 
 ### 6.4GA 数据窗口全局资源
 
-见 [6.4 工程与测试](../../通用脚手架/aws64/README.md)。[加载器](../../通用脚手架/aws64/web/com.awspaas.user.apps.dwglobalassets/js/loader.js)在 DOM 就绪时逐项检查 `DWApi.api.loadCSS` 与 `loadJS`，缺少对应方法时使用原生 link 或 script。奇偶行颜色由独立 CSS 控制，JS 可留空。本机 6.4GA PC 实测仅配 CSS 时前两行仍交替显示浅蓝和浅橙，恢复 JS 并重启应用后，两项均生效。
+见 6.4 工程与测试（未随包提供）。加载器（未随包提供）在 DOM 就绪时逐项检查 `DWApi.api.loadCSS` 与 `loadJS`，缺少对应方法时使用原生 link 或 script。奇偶行颜色由独立 CSS 控制，JS 可留空。本机 6.4GA PC 实测仅配 CSS 时前两行仍交替显示浅蓝和浅橙，恢复 JS 并重启应用后，两项均生效。

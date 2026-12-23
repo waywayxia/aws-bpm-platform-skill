@@ -989,7 +989,7 @@ BPMNIO.saveJsonToBPMNFile(me, appId, processDefId, op, define, isAjax, message, 
 ⚠️ **但它有一个重要限制**：**无泳道的流程**，布局后连线锚点会同步更新（实测 12/12 正确）；
 **带泳道的流程**，节点被重排但**连线锚点停在旧坐标**，导致连线斜穿画布。
 所以有泳道时布局后必须逐个校验锚点。详见
-[流程布局规范.md](./流程/流程布局规范.md) §4。
+[流程布局规范.md](流程/流程布局规范.md) §4。
 
 布局方向的选取规则（短流程横向、长流程竖向、长流程不用泳道）见同一文档 §1–§3。
 
@@ -1071,7 +1071,7 @@ BPMNIO.saveJsonToBPMNFile(me, appId, processDefId, op, define, isAjax, message, 
 | 约束 | 原因 | 做法 |
 |---|---|---|
 | **不要手工拼 `define`** | 手工连线会被丢弃（见 §7.9 B） | 用 `GET_DEFAULT_PROCESS_NODE` 拿平台骨架，或在真实 `define` 上改 |
-| **坐标交给平台** | Agent 编 `x/y/w/h` 必然重叠穿模 | 先调 `AUTO_GRAPHIC_LAYOUT` 再 `SAVE`；带泳道时需校验锚点，见 [流程布局规范](./流程/流程布局规范.md) |
+| **坐标交给平台** | Agent 编 `x/y/w/h` 必然重叠穿模 | 先调 `AUTO_GRAPHIC_LAYOUT` 再 `SAVE`；带泳道时需校验锚点，见 [流程布局规范](流程/流程布局规范.md) |
 | **`VALIDATE` 不可省** | 直传没有人替你兜结构错误 | `plan` 不通过就不许 `apply` |
 | **回读用 `define` 不用 BPMN，也不用 `model.list`** | 两种表示不能互比；`model.list` 有缓存 | `verify` 走 `DEFINE_DATA_JSON` |
 
@@ -1116,7 +1116,7 @@ ERROR0500 活动节点必须有一条入线和一条出线
 | `processGroupName` | 流程自己的名称 | 分组名与实际流程不符 |
 
 > 骨架自带的泳道是 `verticalLane`（竖向分栏）。**长流程建议整块删掉泳道元素**，
-> 否则节点被约束在窄列里；取舍见 [流程布局规范.md](./流程/流程布局规范.md) §3。
+> 否则节点被约束在窄列里；取舍见 [流程布局规范.md](流程/流程布局规范.md) §3。
 
 **C. 保存返回体结构**
 
@@ -1883,7 +1883,7 @@ apps/install/{appId}/repository/process/{processDefId}/{processDefId}.bpmn
 **连带症状**：审核菜单只写 `name`/`label` 而不写 `actionName` 时，
 设计器显示成「校验表单,」—— 平台把校验提示拼上来当文案了。
 
-详见 [流程/审核菜单.md](./流程/审核菜单.md)。
+详见 [流程/审核菜单.md](流程/审核菜单.md)。
 
 #### 已知无法删除的情况：共享 `groupId` 的幽灵记录
 
@@ -1900,7 +1900,7 @@ apps/install/{appId}/repository/process/{processDefId}/{processDefId}.bpmn
 **排查**：该 id 在整个应用目录下 `grep` 不到，且无对应目录。
 
 **清理**：删掉含该幽灵 id 的历史版本文件（`_N.bpmn` 等），或**重启平台**清缓存。
-详见 [流程布局规范.md](./流程/流程布局规范.md) §4.5。
+详见 [流程布局规范.md](流程/流程布局规范.md) §4.5。
 
 ### 7.9.1 事故复盘：`groupId` 复用导致维护流程受损
 

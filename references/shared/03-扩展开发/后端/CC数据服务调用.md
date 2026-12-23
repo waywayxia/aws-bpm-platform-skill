@@ -113,9 +113,9 @@ try {
 
 ## 关联
 
-- SDK 和 CC 入口：[SDK与API索引.md](./SDK与API索引.md)
-- RDS：[CC外部数据源.md](./CC外部数据源.md)
-- HTTP/SOAP：[CC-HTTP与SOAP调用.md](./CC-HTTP与SOAP调用.md)
-- 定时任务：[定时任务.md](./定时任务.md)
+- SDK 和 CC 入口：[SDK与API索引.md](SDK与API索引.md)
+- RDS：[CC外部数据源.md](CC外部数据源.md)
+- HTTP/SOAP：[CC-HTTP与SOAP调用.md](CC-HTTP与SOAP调用.md)
+- 定时任务：[定时任务.md](定时任务.md)
 
 资料核对日期：2026-09-23。本文只确认 `getDataServiceAPI(serviceId)` 和 `execDataService(Map)`；参数、响应路径及底层连接器由具体 CC 数据服务决定。

@@ -1,6 +1,7 @@
 ---
 name: aws-bpm-platform
-version: 0.1.0
+metadata:
+  version: "0.1.1"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
@@ -90,7 +91,7 @@ Every completed task should state the platform version, environment scope, measu
 
 ## Reference map
 
-- `references/README.md` is the original knowledge-base entry point.
+- Start with [the version index](references/INDEX.md). Use the [topic directory](references/README.md) for more detail.
 - `references/63ga/` contains 6.3GA-specific reference topics.
 - `references/7ga/` contains 7.1GA-specific reference topics.
 - `references/shared/` contains cross-version and delivery topics.

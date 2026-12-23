@@ -1,10 +1,10 @@
 # 表单组件配置 JSON 示例
 
-6.3GA PC 已有表单可用 [form.describe](../../mcp/6.3GA表单事件与权限建模.md#只读理解已有表单) 核对主子表组件、静态选项、基础字典和地址簿字段映射。
+6.3GA PC 已有表单可用 [form.describe](../../../63ga/mcp/6.3GA表单事件与权限建模.md#只读理解已有表单) 核对主子表组件、静态选项、基础字典和地址簿字段映射。
 
-> 6.3GA 的附件见[主子表附件配置和实测](../../mcp/6.3GA主子表附件建模与核验.md)。PC 普通附件使用 `anyFile` 与 `uiSetting.anyFileExtList`，与下面的 7.1 配置模板有差异。
+> 6.3GA 的附件见[主子表附件配置和实测](../../../63ga/mcp/6.3GA主子表附件建模与核验.md)。PC 普通附件使用 `anyFile` 与 `uiSetting.anyFileExtList`，与下面的 7.1 配置模板有差异。
 
-> 6.3GA PC 的人员和部门选择请先看[统一地址簿与字段映射](../../mcp/6.3GA人员部门选择与表单路由.md)。本机使用 `AWSUI.Address` 与内嵌 `addressSetting`，下文的 7.1 组件默认值不直接用于此场景。
+> 6.3GA PC 的人员和部门选择请先看[统一地址簿与字段映射](../../../63ga/mcp/6.3GA人员部门选择与表单路由.md)。本机使用 `AWSUI.Address` 与内嵌 `addressSetting`，下文的 7.1 组件默认值不直接用于此场景。
 
 > **来源**：7.1 GA 本地安装的组件默认配置模板
 > `_platform.infra/template/page/console.m.form.plus.tpl.ui.default.config.htm`。
@@ -615,7 +615,7 @@
 
 #### `AWSUI.GridDictionary`（关联选择）
 
-6.3GA SQL 数据集、列与回填映射，以及扁平组件配置见[网格字典建模](./网格字典建模.md)。
+6.3GA SQL 数据集、列与回填映射，以及扁平组件配置见[网格字典建模](网格字典建模.md)。
 
 ```json
 {
@@ -2493,7 +2493,7 @@
 
 ## 5. 6.3GA–6.4.2 经典设计器的扁平格式
 
-6.3GA MCP 的 `choice` 按下拉、单选、复选分别生成 `AWSUI.ComboBox`、`AWSUI.RadioGroups`、`AWSUI.CheckboxGroups`。示例中的 `setunival` 可以按需配置，MCP 默认 `false`。见[动态目录、基础字典和主子表实测](../../mcp/6.3GA选项组件与级联建模.md)。
+6.3GA MCP 的 `choice` 按下拉、单选、复选分别生成 `AWSUI.ComboBox`、`AWSUI.RadioGroups`、`AWSUI.CheckboxGroups`。示例中的 `setunival` 可以按需配置，MCP 默认 `false`。见[动态目录、基础字典和主子表实测](../../../63ga/mcp/6.3GA选项组件与级联建模.md)。
 
 经典设计器把数据源配置直接写在 `componentSetting` 顶层，不使用嵌套 `dataSource`。
 以列表组件绑定基础字典为例：

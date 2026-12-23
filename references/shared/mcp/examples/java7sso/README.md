@@ -1,6 +1,6 @@
 # 7平台单点编译模板
 
-本目录是未部署的二开参考，完整协议和本机差异见[7平台第三方单点](../../7平台第三方单点.md)。需要真实TicketVerifier实现和受控配置后才能形成可用登录插件。
+本目录是未部署的二开参考，完整协议和本机差异见[7平台第三方单点](../../../../7ga/mcp/7平台第三方单点.md)。需要真实TicketVerifier实现和受控配置后才能形成可用登录插件。
 
 - `Plugins.java`：注册`partner_ticket_7`，应用manifest的pluginListener指向`example.aws7sso.Plugins`。
 - `PartnerTicketOauth.java`：普通客户端范围、可信映射账号、固定站内落点；不接受URL uid作为登录身份。

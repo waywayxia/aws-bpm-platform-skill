@@ -60,7 +60,7 @@ vite build --config vite-config/vite.config.packages.mobile.ts
 
 分别打包设计资源、电脑端资源和移动端资源，再随 App 分发。开发环境和具体工程包以官方前端项目为准，本地文档不把示例目录当成固定路径。
 
-打包产物放入 App 模块的 `web/<模块名>/<目录名>/` 后，用 `deployWebResources` 部署即可按 URL 前缀访问，详见 [Gradle脚手架与热部署.md](./Gradle脚手架与热部署.md) §6.1。
+打包产物放入 App 模块的 `web/<模块名>/<目录名>/` 后，用 `deployWebResources` 部署即可按 URL 前缀访问，详见 [Gradle脚手架与热部署.md](Gradle脚手架与热部署.md) §6.1。
 
 ## 4. 设计边界
 

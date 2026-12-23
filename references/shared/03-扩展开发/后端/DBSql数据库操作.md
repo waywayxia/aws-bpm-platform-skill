@@ -1,6 +1,6 @@
 # DBSql 数据库操作
 
-> [7.1GA 流程事务实测](./事务与异常.md#11-71ga-流程事务实测)：绑定本地事务时 `DBSql.open()` 可能复用平台连接，不能自行提交或关闭。`TASK_AFTER_CREATED` 报错也不一定阻断办理。
+> [7.1GA 流程事务实测](事务与异常.md#11-71ga-流程事务实测)：绑定本地事务时 `DBSql.open()` 可能复用平台连接，不能自行提交或关闭。`TASK_AFTER_CREATED` 报错也不一定阻断办理。
 
 本文面向 AWS PaaS 服务端扩展，说明如何使用平台数据库工具类 `com.actionsoft.bpms.util.DBSql` 完成查询、写入、批处理和显式事务。内容依据 AWS PaaS V7.2.1 JavaDoc（文档更新日期 2026-07-21）整理。
 
@@ -267,4 +267,4 @@ public void saveOrder(OrderRecord order, List<OrderItem> items) throws Exception
 ## 9. 参考
 
 - [DBSql JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/bpms/util/DBSql.html)
-- [SDK 与 API 索引](./SDK与API索引.md)
+- [SDK 与 API 索引](SDK与API索引.md)

@@ -6,7 +6,7 @@
 > `getAuditAPI()`、`getORGImportAPI()`、`getORGExportAPI()`、`getMSAAPI()`，以及
 > `getAIAgentAPI()`、`getAIChainAPI()`、`getAIDataAPI()`、`getAIPluginAPI()`、`getAIToolAPI()`；
 > 另缺 `getAIRuleAPI(String)`、`getDataflowAPI(String)` 两个带参重载。
-> 用到这些入口的代码在 6.3 无法编译。完整对照与证据见 [6.3GA开发差异.md](../6.3GA开发差异.md) §3。
+> 用到这些入口的代码在 6.3 无法编译。完整对照与证据见 [6.3GA开发差异.md](../../../63ga/03-扩展开发/6.3GA开发差异.md) §3。
 
 > 第三方浏览器单点接入见 [6.3GA 单点登录](../../04-集成与数据/单点登录.md)：使用认证插件校验外部身份后，由平台建立会话。它与MCP后台SID引导、全局登录适配器分别选型。
 
@@ -75,7 +75,7 @@ ProcessExecuteQuery execution = SDK.getProcessAPI().start(processInst);
 | `SDK.getHistoryTaskQueryAPI()` | `HistoryTaskQueryAPI` | 历史任务查询 |
 | `SDK.getManagementAPI()` | `ManagementAPI` | 流程运行管理 |
 | `SDK.getDelegationAPI()` | `DelegationAPI` | 任务委托 / 代理凭证 |
-| `SDK.getRepositoryAPI()` | `RepositoryAPI` | 模型资源库访问；与内置模型 Cache 的选型见[模型数据访问](./模型数据访问.md) |
+| `SDK.getRepositoryAPI()` | `RepositoryAPI` | 模型资源库访问；与内置模型 Cache 的选型见[模型数据访问](模型数据访问.md) |
 
 示例：
 
@@ -113,7 +113,7 @@ V7.2.1 的 `SDK` 类没有 `getBOQueryAPI()` 和 `getBOCopyAPI()`；这两个接
 
 参与者解析和数据权限是不同问题：前者查组织与流程规则，后者查权限配置和 API 鉴权结果。
 
-`UserContext` 不从 `PortalAPI` 获取。已登录请求使用 `UserContext.fromSessionId(sid)`，后台内部逻辑可对经过鉴权的账号使用 `UserContext.fromUID(uid)`。完整边界见[组织权限与身份API.md](./组织权限与身份API.md)。
+`UserContext` 不从 `PortalAPI` 获取。已登录请求使用 `UserContext.fromSessionId(sid)`，后台内部逻辑可对经过鉴权的账号使用 `UserContext.fromUID(uid)`。完整边界见[组织权限与身份API.md](组织权限与身份API.md)。
 
 ### 平台公共服务
 
@@ -125,7 +125,7 @@ V7.2.1 的 `SDK` 类没有 `getBOQueryAPI()` 和 `getBOCopyAPI()`；这两个接
 | `SDK.getLogAPI()` | `LogAPI` | 运行日志 |
 | `SDK.getAuditAPI()` | `AuditAPI` | 审计日志 |
 | `SDK.getI18NAPI()` | `I18NAPI` | 多语言 |
-| `SDK.getJobAPI()` | `JobAPI` | 定时器创建、参数、状态及调度管理；见[定时任务](./定时任务.md) |
+| `SDK.getJobAPI()` | `JobAPI` | 定时器创建、参数、状态及调度管理；见[定时任务](定时任务.md) |
 | `SDK.getSLAAPI()` | `SLAAPI` | SLA 监控与告警 |
 | `SDK.getNotificationAPI()` | `NotificationAPI` | 通知消息 |
 | `SDK.getRuleAPI()` | `RuleAPI` | 规则执行 |
@@ -141,7 +141,7 @@ V7.2.1 的 `SDK` 类没有 `getBOQueryAPI()` 和 `getBOCopyAPI()`；这两个接
 | `SDK.getCCAPI()` | 获取 AWS CC 连接中心，再取得具体连接器 |
 | `SDK.getDataflowAPI(dataflowId)` | 获取指定服务编排 API |
 
-常见 CC 子连接器包括 `EsAPI`、`HttpAPI`、`RDSAPI`、`SOAPAPI`、`DataServiceAPI`、`MongoDBAPI`、`ZooKeeperAPI`、`KafkaAPI` 和 `LDAPAPI`。获取路径必须是“先 `CCAPI`，再子连接器”，不能跳过连接中心。已用实际项目确认的调用方式见 [CC外部数据源](./CC外部数据源.md)、[CC HTTP与SOAP调用](./CC-HTTP与SOAP调用.md) 和 [CC数据服务调用](./CC数据服务调用.md)。
+常见 CC 子连接器包括 `EsAPI`、`HttpAPI`、`RDSAPI`、`SOAPAPI`、`DataServiceAPI`、`MongoDBAPI`、`ZooKeeperAPI`、`KafkaAPI` 和 `LDAPAPI`。获取路径必须是“先 `CCAPI`，再子连接器”，不能跳过连接中心。已用实际项目确认的调用方式见 [CC外部数据源](CC外部数据源.md)、[CC HTTP与SOAP调用](CC-HTTP与SOAP调用.md) 和 [CC数据服务调用](CC数据服务调用.md)。
 
 ### AI 与流程资产库
 
@@ -163,15 +163,15 @@ V7.2.1 的 `SDK` 类没有 `getBOQueryAPI()` 和 `getBOCopyAPI()`；这两个接
 
 | 专题 | 内容 |
 |---|---|
-| [DBSql数据库操作.md](./DBSql数据库操作.md) | 参数化 SQL、查询、写入、对象映射、批处理与连接事务 |
-| [App属性与运行配置.md](./App属性与运行配置.md) | `AppAPI` 属性、应用上下文、状态检查和配置安全边界 |
-| [常用工具与平台只读缓存.md](./常用工具与平台只读缓存.md) | 字符串、日期、UUID、组织模型 Cache 与流程定义辅助工具 |
-| [事务与异常.md](./事务与异常.md) | 跨 JDBC、引擎、BO、附件和外部系统的事务与失败处理规则 |
-| [模型数据访问.md](./模型数据访问.md) | `RepositoryAPI` 与流程、表单、BO 内置模型 Cache |
-| [运行时实例与BO对象.md](./运行时实例与BO对象.md) | 任务、历史任务、流程实例和 BO 数据行的常用方法与关联关系 |
-| [流程执行结果.md](./流程执行结果.md) | `ProcessExecuteQuery`、活动/历史任务和单次执行轨迹；`ProcessTrackingAPI` 的当前限制 |
-| [组织权限与身份API.md](./组织权限与身份API.md) | `UserContext`、`ORGAPI`、`PermAPI`、`PortalAPI` |
-| [表单文件与字典API.md](./表单文件与字典API.md) | `FormAPI`、`DCAPI`、`DictAPI` |
+| [DBSql数据库操作.md](DBSql数据库操作.md) | 参数化 SQL、查询、写入、对象映射、批处理与连接事务 |
+| [App属性与运行配置.md](App属性与运行配置.md) | `AppAPI` 属性、应用上下文、状态检查和配置安全边界 |
+| [常用工具与平台只读缓存.md](常用工具与平台只读缓存.md) | 字符串、日期、UUID、组织模型 Cache 与流程定义辅助工具 |
+| [事务与异常.md](事务与异常.md) | 跨 JDBC、引擎、BO、附件和外部系统的事务与失败处理规则 |
+| [模型数据访问.md](模型数据访问.md) | `RepositoryAPI` 与流程、表单、BO 内置模型 Cache |
+| [运行时实例与BO对象.md](运行时实例与BO对象.md) | 任务、历史任务、流程实例和 BO 数据行的常用方法与关联关系 |
+| [流程执行结果.md](流程执行结果.md) | `ProcessExecuteQuery`、活动/历史任务和单次执行轨迹；`ProcessTrackingAPI` 的当前限制 |
+| [组织权限与身份API.md](组织权限与身份API.md) | `UserContext`、`ORGAPI`、`PermAPI`、`PortalAPI` |
+| [表单文件与字典API.md](表单文件与字典API.md) | `FormAPI`、`DCAPI`、`DictAPI` |
 
 `ProcessExecuteQuery` 没有 SDK getter，由 `ProcessAPI.start(...)`、`TaskAPI.completeTask(...)` 等引擎操作返回。V7.2.1 的 `ProcessTrackingAPI` 没有公开方法，`SDK` 也没有 `getProcessTrackingAPI()`，不得虚构调用入口。
 
@@ -243,11 +243,11 @@ JavaDoc 的重要约束：
 - `create/update/remove` 返回影响记录数；不能只判断“未抛异常”，还应验证影响数量。
 - 传入 `Connection` 的重载用于加入调用方明确控制的事务；连接生命周期和提交/回滚必须遵守项目事务约定。
 - `remove`、`removeByBindId`、`removeFile(s)` 是真实删除操作，必须先鉴权、确认目标和记录审计信息。
-- BO 附件的 `FormFileModel` 构造、查询、读取、上传、更新、复制和删除示例见 [表单文件与字典API](./表单文件与字典API.md#3-boapi表单附件字段)。
+- BO 附件的 `FormFileModel` 构造、查询、读取、上传、更新、复制和删除示例见 [表单文件与字典API](表单文件与字典API.md#3-boapi表单附件字段)。
 
 [BOAPI JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/sdk/local/api/BOAPI.html)
 
-`BO` 对象的 `get/getString/getBindId/getModel` 等已核对方法、与 BO 模型的区别及运行时待验证行为见 [运行时实例与BO对象.md](./运行时实例与BO对象.md)。
+`BO` 对象的 `get/getString/getBindId/getModel` 等已核对方法、与 BO 模型的区别及运行时待验证行为见 [运行时实例与BO对象.md](运行时实例与BO对象.md)。
 
 ### 5.2 BOQueryAPI：BO 条件查询
 
@@ -286,7 +286,7 @@ List<BO> rows = SDK.getBOAPI()
     .listPage(0, 20);
 ```
 
-流程关联 BO 记录的 `BINDID` 字段对应 `ProcessInstance.getId()`，不同于 BO 记录自身的 ID；对象层的说明见 [运行时实例与BO对象.md](./运行时实例与BO对象.md)。
+流程关联 BO 记录的 `BINDID` 字段对应 `ProcessInstance.getId()`，不同于 BO 记录自身的 ID；对象层的说明见 [运行时实例与BO对象.md](运行时实例与BO对象.md)。
 
 查询规则：
 
@@ -480,7 +480,7 @@ ProcessExecuteQuery execution = SDK.getTaskAPI().completeTask(
 
 [TaskInstance JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/bpms/bpmn/engine/model/run/delegate/TaskInstance.html) · [HistoryTaskInstance JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/bpms/bpmn/engine/model/run/delegate/HistoryTaskInstance.html)
 
-更多任务/历史任务字段，以及流程实例和 BO 数据行的对象速查见 [运行时实例与BO对象.md](./运行时实例与BO对象.md)。
+更多任务/历史任务字段，以及流程实例和 BO 数据行的对象速查见 [运行时实例与BO对象.md](运行时实例与BO对象.md)。
 
 ### 5.7 TaskQueryAPI：活动任务查询
 
@@ -609,7 +609,7 @@ List<HistoryTaskInstance> history = SDK.getHistoryTaskQueryAPI()
 | 动态返回参与者 | `ACTIVITY_CONFIRM_PARTICIPANTS` + `ValueListener` | 返回空格分隔的账号，`null` 表示不干预 |
 | 统一推送所有新待办 | 全局事件插件 + `ProcessPubicListener` | 通过 `ProcessPublicEventPluginProfile` 注册 |
 
-事件上下文统一从 `ProcessExecutionContext` 获取流程、任务、用户、变量和特定事件参数。详细触发顺序见 [事件监听器.md](./事件监听器.md)。
+事件上下文统一从 `ProcessExecutionContext` 获取流程、任务、用户、变量和特定事件参数。详细触发顺序见 [事件监听器.md](事件监听器.md)。
 
 ## 7. 安全与边界
 

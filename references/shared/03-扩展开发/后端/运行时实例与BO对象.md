@@ -1,6 +1,6 @@
 # 运行时实例与 BO 对象
 
-本文供后端扩展读取**已经存在的数据对象**时速查。查询、创建、状态变更的入口仍见 [SDK与API索引](./SDK与API索引.md)；流程、表单、BO 的**模型定义**见 [模型数据访问](./模型数据访问.md)。下列四类对象的方法按 AWS PaaS V7.2.1 JavaDoc（更新于 2026-07-21）提炼；无法从 JavaDoc 确认的行为单独标注。
+本文供后端扩展读取**已经存在的数据对象**时速查。查询、创建、状态变更的入口仍见 [SDK与API索引](SDK与API索引.md)；流程、表单、BO 的**模型定义**见 [模型数据访问](模型数据访问.md)。下列四类对象的方法按 AWS PaaS V7.2.1 JavaDoc（更新于 2026-07-21）提炼；无法从 JavaDoc 确认的行为单独标注。
 
 | 对象 | 表示什么 | 常见获取入口 |
 |---|---|---|
@@ -51,7 +51,7 @@ String assignedUid = task.getTarget();
 boolean ended = task.isHistoryTask();
 ```
 
-`getTaskInstance(id)` 先查活动任务、再查历史任务，未命中返回 `null`。公共池候选人、委托代理人、创建人和实际操作人是不同概念；例如“获取任务办理者”若指任务上记录的执行账号才使用 `getTarget()`，不要用 `getOwner()` 代替。某些事件上下文可能传入 `taskInst` 但 `getId()` 为空，见 [流程全局事件监听器](./流程全局事件监听器.md)。
+`getTaskInstance(id)` 先查活动任务、再查历史任务，未命中返回 `null`。公共池候选人、委托代理人、创建人和实际操作人是不同概念；例如“获取任务办理者”若指任务上记录的执行账号才使用 `getTarget()`，不要用 `getOwner()` 代替。某些事件上下文可能传入 `taskInst` 但 `getId()` 为空，见 [流程全局事件监听器](流程全局事件监听器.md)。
 
 ## 2. HistoryTaskInstance：历史任务
 
@@ -121,7 +121,7 @@ boolean ended = process.isEnd();
 
 ## 4. BO：业务记录
 
-类型：`com.actionsoft.bpms.bo.engine.BO`（类）。它代表 BO 表的一行**业务数据**，内部以 `Map<String, Object>` 保存字段名和值；字段实际类型取决于 BO 模型，不是所有字段都为字符串。`BO` 不等于 `BOModel` 表/字段模型；后者见 [模型数据访问](./模型数据访问.md)。
+类型：`com.actionsoft.bpms.bo.engine.BO`（类）。它代表 BO 表的一行**业务数据**，内部以 `Map<String, Object>` 保存字段名和值；字段实际类型取决于 BO 模型，不是所有字段都为字符串。`BO` 不等于 `BOModel` 表/字段模型；后者见 [模型数据访问](模型数据访问.md)。
 
 | 方法 | 返回/作用与注意事项 |
 |---|---|
@@ -144,7 +144,7 @@ boolean ended = process.isEnd();
 
 对于**关联流程实例的 BO 记录**，平台字段 `BINDID` 对应这条流程实例的 ID，即 `ProcessInstance.getId()`；JavaDoc 明确给出 `BO.getBindId()` / `BO.setBindId(String)`。`BOID`（`BO.getId()` 所表示的记录 ID）定位的是**某条 BO 记录**，`BINDID` 定位的是**关联的流程实例**；同一流程实例下的不同 BO 记录不能仅靠 `BINDID` 区分。
 
-查询入口是 `BOQueryAPI.bindId(processInstId)`（筛选记录）和 `detailByBindId(processInstId)`（按流程实例 ID 读取主表记录）；见 [SDK与API索引](./SDK与API索引.md)。不要把纯数据型 BO 记录的关联语义按流程表单记录处理，也不要为建立关联直接改库。
+查询入口是 `BOQueryAPI.bindId(processInstId)`（筛选记录）和 `detailByBindId(processInstId)`（按流程实例 ID 读取主表记录）；见 [SDK与API索引](SDK与API索引.md)。不要把纯数据型 BO 记录的关联语义按流程表单记录处理，也不要为建立关联直接改库。
 
 ```java
 import com.actionsoft.bpms.bo.engine.BO;
@@ -158,7 +158,7 @@ if (row != null) {
 }
 ```
 
-`BOAPI.get` 未命中返回 `null`。表单事件的 `FORM_EVENT_PARAM_FORMDATA` 也可能提供 `BO`，Ajax 子表可能提供 `List<BO>`，但必须区分事件类型、主子表和 `boName`；见 [事件监听器](./事件监听器.md)。`set` 修改内存中的对象后，持久化要调用适用的 `BOAPI.create/update`，不能把 `set` 当作数据库更新；流程关联记录与纯数据型记录的创建入口不同。
+`BOAPI.get` 未命中返回 `null`。表单事件的 `FORM_EVENT_PARAM_FORMDATA` 也可能提供 `BO`，Ajax 子表可能提供 `List<BO>`，但必须区分事件类型、主子表和 `boName`；见 [事件监听器](事件监听器.md)。`set` 修改内存中的对象后，持久化要调用适用的 `BOAPI.create/update`，不能把 `set` 当作数据库更新；流程关联记录与纯数据型记录的创建入口不同。
 
 `BOAPI.create/createDataBO` 的 JavaDoc 明确说明：创建成功后的 ID 可从传入的 `recordData.getId()` 取得；批量创建则可从传入的各个 `BO` 对象取得 ID。
 

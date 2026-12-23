@@ -1,12 +1,12 @@
 # AWS `cmd` 请求开发
 
-> [7.1GA 跨应用事务作用域共享](./事务与异常.md#14-跨应用事务作用域共享)：`innerRun` 内层不继承外层 `getParam` 对象。实测 `setParam(key,null)` 不能清除，跨分派票据改用请求属性并显式移除。
+> [7.1GA 跨应用事务作用域共享](事务与异常.md#14-跨应用事务作用域共享)：`innerRun` 内层不继承外层 `getParam` 对象。实测 `setParam(key,null)` 不能清除，跨分派票据改用请求属性并显式移除。
 
-> [7.1GA 同步回滚标记](./事务与异常.md#13-同步回滚标记)：原生命令返回成功时，外层可在提交前检查本次同步事件的失败标记。
+> [7.1GA 同步回滚标记](事务与异常.md#13-同步回滚标记)：原生命令返回成功时，外层可在提交前检查本次同步事件的失败标记。
 
-> [7.1GA 原生页面办理与 CMD 监听](./事务与异常.md#12-原生页面办理与-cmd-监听)实测：业务拒绝走 AFTER 且返回 error，独立 CMD 未捕获异常走 ERROR。不可单看事件编号判断成功。
+> [7.1GA 原生页面办理与 CMD 监听](事务与异常.md#12-原生页面办理与-cmd-监听)实测：业务拒绝走 AFTER 且返回 error，独立 CMD 未捕获异常走 ERROR。不可单看事件编号判断成功。
 
-> 7平台审计页和cmd监听另行核对见[7合规扩展](../../mcp/7平台合规扩展与可选观测.md#4-cmd监听在7的真实能力和边界)。CMD_EXEC_AFTER是void回调，不可仅凭存在常量就假定替换args中的字符串能改掉原响应；未授权时不部署全局安全拦截。
+> 7平台审计页和cmd监听另行核对见[7合规扩展](../../../7ga/mcp/7平台合规扩展与可选观测.md#4-cmd监听在7的真实能力和边界)。CMD_EXEC_AFTER是void回调，不可仅凭存在常量就假定替换args中的字符串能改掉原响应；未授权时不部署全局安全拦截。
 
 AWS `cmd` 请求机制是平台自有的 Web 命令分派框架。App 页面与平台后端进行数据交互时，通常通过 `cmd` 请求进入平台分派器，再由 AWS Controller 调用 View、BO/DAO、CC 或 Dataflow 完成处理。
 
@@ -19,9 +19,9 @@ AWS `cmd` 请求机制是平台自有的 Web 命令分派框架。App 页面与�
 | App 页面打开 HTML | `./w` + AWS MVC Controller + `ActionWeb` |
 | App 页面读取或提交 JSON | `./jd` + AWS MVC Controller + `ResponseObject` |
 | App 页面上传/下载文件 | `./uf` / `DCContext.getDownloadURL()` + DC 文件处理器 |
-| 同一平台内 App 间调用 | ASLP，见[自定义服务接口](./自定义服务接口.md) |
+| 同一平台内 App 间调用 | ASLP，见[自定义服务接口](自定义服务接口.md) |
 | 外部系统调用标准开放接口 | API 发布、REST/Web API 或受控 ASLP HTTP 服务 |
-| 访问流程、任务、BO、组织等平台数据 | Controller 后调用 Java SDK，见[SDK 与 API 索引](./SDK与API索引.md) |
+| 访问流程、任务、BO、组织等平台数据 | Controller 后调用 Java SDK，见[SDK 与 API 索引](SDK与API索引.md) |
 
 普通 AWS `cmd` Controller 不是插件 Profile，不通过 `PluginListener` 注册。控制器随 App 的后端 JAR 部署，普通查询参数和表单参数可直接绑定，大多数 `cmd` 不需要 `action*.xml`。只有需要对特殊来源的参数做显式声明时才配置该文件，最常见的是 POST 请求以原始 `body` 传递 JSON、XML 等内容。
 
@@ -175,7 +175,7 @@ public String save(UserContext me, RequestParams params) {
 
 ### 4.1 全局拦截与改写 `cmd`
 
-只需观察执行结果时，先看 6.3.GA.0808 [独立录制实测](./流程全局事件监听器.md#测试工具独立录制)。该环境下，原生表单保存触发 `CMD_EXEC_AFTER`，回调参数依次为 `Exchange`、`AppCmd` 和本次结果。本次实测返回字符串，工具只判断成功状态并按选定实例回读 BO，未改写参数、重发命令或保存完整响应。其他命令和平台版本需分别验证。
+只需观察执行结果时，先看 6.3.GA.0808 [独立录制实测](流程全局事件监听器.md#测试工具独立录制)。该环境下，原生表单保存触发 `CMD_EXEC_AFTER`，回调参数依次为 `Exchange`、`AppCmd` 和本次结果。本次实测返回字符串，工具只判断成功状态并按选定实例回读 BO，未改写参数、重发命令或保存完整响应。其他命令和平台版本需分别验证。
 
 > 本节来自项目实测。`DispatchEventPluginProfile`、`ServerEventListener`、`Exchange`、`Events` 和 `DispatcherRequest` 属于平台调度机制，类所在包、方法签名及事件编号必须在目标平台依赖中编译和验证。
 >
@@ -417,7 +417,7 @@ return fireCmd(exchange.getCmd(), me, exchange.getParameters());
 
 不要在Events执行后又调用固定旧cmd，否则其他应用虽收到回调，其改写结果却被丢弃。也不要清空其他应用的重试标记、共享pre_cmd或覆盖它们的参数；只维护自己的命名空间。
 
-“7平台优化”把这部分封装为[NativeCommandContinuation](../../通用脚手架/aws7/com.awspaas.user.apps.fix.aws7/src/main/java/com/awspaas/user/apps/fix/aws7/service/NativeCommandContinuation.java)，采用完整`DispatcherRequest.innerRun`。本版本innerRun内部已经广播CMD_ACCEPT，再解析监听链最终cmd并执行会话/访问检查。因此**不要同时在外面手工再广播一次Events**，否则同一阶段会通知两次。源命令固定、用户/SID/HTTP上下文保留，不通过直接调用原Controller绕过原生入口检查。
+“7平台优化”把这部分封装为NativeCommandContinuation（未随包提供），采用完整`DispatcherRequest.innerRun`。本版本innerRun内部已经广播CMD_ACCEPT，再解析监听链最终cmd并执行会话/访问检查。因此**不要同时在外面手工再广播一次Events**，否则同一阶段会通知两次。源命令固定、用户/SID/HTTP上下文保留，不通过直接调用原Controller绕过原生入口检查。
 
 跨应用执行和返回顺序是两件事：
 
@@ -460,7 +460,7 @@ String result = NativeCommandContinuation.execute(outer, incoming, user);
 return CommandResponseFixes.apply(SOURCE_CMD, result, request);
 ```
 
-同一cmd注册`List.of(new FixA(), new FixB())`后，A接收原始结果，B接收A成功处理后的结果。每个修复有稳定且唯一的id，返回`Result(body, changes, recognized)`；无变化返回原字符串，已有配置保留、重复执行应幂等。注册和完整接口见[补丁应用说明](../../通用脚手架/aws7/com.awspaas.user.apps.fix.aws7/README.md)。
+同一cmd注册`List.of(new FixA(), new FixB())`后，A接收原始结果，B接收A成功处理后的结果。每个修复有稳定且唯一的id，返回`Result(body, changes, recognized)`；无变化返回原字符串，已有配置保留、重复执行应幂等。注册和完整接口见补丁应用说明（未随包提供）。
 
 可选兼容修复B失败时，保留A已完成的结果，再继续C；不回退到整份原始响应，也不让半成品可变JSON污染前一项。当前实现以不可变字符串传递，每项自行解析。安全过滤和强制合规不能套用“失败跳过”策略，应独立定义失败关闭行为。
 
@@ -477,7 +477,7 @@ return CommandResponseFixes.apply(SOURCE_CMD, result, request);
 
 状态中的`continuations`表示本应用继续分派次数，不等于最终原生命令执行次数；`responseFixChains`中每项记录`calls/changes/failures/duplicateSkipped`。日志不记录完整响应、SID或敏感参数。验证结束临时应用已暂停，没有把测试类打进正式补丁包；用户提供的参考工程未改动，未整包部署到远端。
 
-证据见[跨应用监听串联记录](../../mcp/examples/7-cross-app-listener-chain-20261208.json)，测试夹具见[独立应用源码](../../mcp/examples/java7cmdchain/README.md)。本次验证是7.2.1.0725单节点同步转发，不代表其他插件主动抛异常、异步转发、全部权限矩阵或其他补丁版本也已通过。
+证据见跨应用监听串联记录（未随包提供），测试夹具见[独立应用源码](../../mcp/examples/java7cmdchain/README.md)。本次验证是7.2.1.0725单节点同步转发，不代表其他插件主动抛异常、异步转发、全部权限矩阵或其他补丁版本也已通过。
 
 ## 5. 会话与无会话命令
 
@@ -643,11 +643,11 @@ DCContext context = new DCContext(
 String downloadUrl = context.getDownloadURL();
 ```
 
-不要手工拼接 `df` 下载地址。DC 仓库注册、临时文件、匿名下载和对象存储见 [DC 文件处理器](./DC文件处理器.md)。
+不要手工拼接 `df` 下载地址。DC 仓库注册、临时文件、匿名下载和对象存储见 [DC 文件处理器](DC文件处理器.md)。
 
 ### 正式卡片单条查询与附件地址
 
-6.3GA 盘点应用的 `com.awspaas.user.apps.smoorecig.assets.nonstation.card.asset_detail` 通过 `/portal/r/jd` 接收表单编码的 `sid` 及 `assetCode` 或 `barcode`。参见[浏览器调用示例](./examples/asset-detail.mjs)。本地标签打印内容为 `AS_NN_ID`，无需计划号或任务号。先限定当前用户保管或归口管理、未删除，再按编码精确匹配，读取至多两条做唯一性判断。零条与无权访问统一返回 `NOT_FOUND`，同码多条返回 `AMBIGUOUS_ASSET_CODE`。成功时 `data` 是单个对象。`ledger_list` 的 `keyword` 仍按名称及编码模糊搜索，不能用其首条代替精确查询。
+6.3GA 盘点应用的 `com.awspaas.user.apps.smoorecig.assets.nonstation.card.asset_detail` 通过 `/portal/r/jd` 接收表单编码的 `sid` 及 `assetCode` 或 `barcode`。参见浏览器调用示例（未随包提供）。本地标签打印内容为 `AS_NN_ID`，无需计划号或任务号。先限定当前用户保管或归口管理、未删除，再按编码精确匹配，读取至多两条做唯一性判断。零条与无权访问统一返回 `NOT_FOUND`，同码多条返回 `AMBIGUOUS_ASSET_CODE`。成功时 `data` 是单个对象。`ledger_list` 的 `keyword` 仍按名称及编码模糊搜索，不能用其首条代替精确查询。
 
 `data.fields` 返回 `BO_EU_AS_NN_AN_CARD` 当前行的全部物理列，共 25 个业务字段和 9 个系统字段。数据库空值保留为 JSON `null`，空字符串仍为 `""`。后续新增并落表的字段随接口返回，前端不应依赖固定列数或顺序。字典名称和 `data.attachments` 仍在 `fields` 外单独返回。
 
@@ -717,7 +717,7 @@ String downloadUrl = context.getDownloadURL();
 |---|---|---|
 | AWS BO 数据 | `SDK.getBOAPI()` / BO 查询 API | 业务表优先使用 BO 建模和平台 API |
 | 自建本地物理表 | `ModelBean` + `DaoObject` / `DBSql` | 遵守 App 表名前缀、安装和升级脚本规范 |
-| App 缓存 | `Cache<K,V>` + `CachePluginProfile` | 节点重启后通过 `load()` 重建；见 [Cache 缓存](./Cache缓存.md) |
+| App 缓存 | `Cache<K,V>` + `CachePluginProfile` | 节点重启后通过 `load()` 重建；见 [Cache 缓存](Cache缓存.md) |
 | 外部系统 | `SDK.getCCAPI()` 后获取连接器 | 连接器 App 必须已安装、启动且许可支持 |
 | 服务编排 | `SDK.getDataflowAPI(dataflowId)` | 编排服务 App 必须已安装、启动且许可支持 |
 
@@ -944,9 +944,9 @@ AWSServerConf.setMainServerSessionIdleTime(
 
 ### 6.4GA 数据窗口监听适配
 
-[6.4 独立工程](../../通用脚手架/aws64/README.md)使用 Java 8 字节码。6.4 的 `DispatcherRequest` 缺少 `innerRun`，`RequestContext` 也没有 7 版的 `getRequestContext().getReq()`。按本机 `run()` 字节码，[继续分派](../../通用脚手架/aws64/src/main/java/com/awspaas/user/apps/dwglobalassets/service/NativeCommandContinuation.java)在新上下文中广播一次 `CMD_ACCEPT`，再将监听链处理后的 Exchange 交给 `execute(IOWriter)`，保留原生检查，最后恢复外层上下文。7 版 `innerRun` 自带广播，不能额外重复广播。
+6.4 独立工程（未随包提供）使用 Java 8 字节码。6.4 的 `DispatcherRequest` 缺少 `innerRun`，`RequestContext` 也没有 7 版的 `getRequestContext().getReq()`。按本机 `run()` 字节码，继续分派（未随包提供）在新上下文中广播一次 `CMD_ACCEPT`，再将监听链处理后的 Exchange 交给 `execute(IOWriter)`，保留原生检查，最后恢复外层上下文。7 版 `innerRun` 自带广播，不能额外重复广播。
 
-[监听器](../../通用脚手架/aws64/src/main/java/com/awspaas/user/apps/dwglobalassets/event/DataWindowPortalListener.java)只接管 `CLIENT_DW_PORTAL`、`CLIENT_DW_VUE_PORTAL` 的 Web 响应。配置只剩 CSS 时仍需接管。资源未加载时检查 `_bpm.portal` 模板标记、`/portal/apps/` 前缀和应用参数。本机 6.4GA 已用独立无头浏览器验证两个入口及表格刷新，详见[真实平台验证](../../通用脚手架/aws64/README.md#本机-64ga-真实平台验证)。其他应用监听顺序和业务行为尚未独立验证。
+监听器（未随包提供）只接管 `CLIENT_DW_PORTAL`、`CLIENT_DW_VUE_PORTAL` 的 Web 响应。配置只剩 CSS 时仍需接管。资源未加载时检查 `_bpm.portal` 模板标记、`/portal/apps/` 前缀和应用参数。本机 6.4GA 已用独立无头浏览器验证两个入口及表格刷新，详见真实平台验证（未随包提供）。其他应用监听顺序和业务行为尚未独立验证。
 
 ## 13. Agent 实施清单
 

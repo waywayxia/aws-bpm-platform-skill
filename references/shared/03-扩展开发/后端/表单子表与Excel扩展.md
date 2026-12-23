@@ -138,9 +138,9 @@ public final class ExampleExcelTransform extends ExcelTransformListener {
 
 ## 关联
 
-- 流程与表单事件：[事件监听器.md](./事件监听器.md)
-- BO 操作：[SDK与API索引.md](./SDK与API索引.md)
-- 文件处理：[表单文件与字典API.md](./表单文件与字典API.md)
+- 流程与表单事件：[事件监听器.md](事件监听器.md)
+- BO 操作：[SDK与API索引.md](SDK与API索引.md)
+- 文件处理：[表单文件与字典API.md](表单文件与字典API.md)
 - 前端组件：[../前端/表单组件运行时属性.md](../前端/表单组件运行时属性.md)
 
 资料核对日期：2026-09-23。本文根据实际项目中的多种子表过滤器和 Excel 转换监听器归纳，绑定配置和完整阶段集合需按目标版本验证。

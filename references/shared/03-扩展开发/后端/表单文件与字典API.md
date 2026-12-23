@@ -1,11 +1,11 @@
 # 表单、文件与字典 API
 
-本文整理 `FormAPI`、BO 附件 API、`DCAPI` 和 `DictAPI` 的服务端选型。它们分别负责表单页面/链接、BO 附件字段、底层文件存储和基础字典；普通 BO 业务记录的增删改查见 [SDK与API索引](./SDK与API索引.md)。
+本文整理 `FormAPI`、BO 附件 API、`DCAPI` 和 `DictAPI` 的服务端选型。它们分别负责表单页面/链接、BO 附件字段、底层文件存储和基础字典；普通 BO 业务记录的增删改查见 [SDK与API索引](SDK与API索引.md)。
 
 > **6.3GA 提示**：6.3 的 `FormAPI` **没有**下文列出的 `getCDSValue`（3 个重载）、
 > `setCDSValue`（2 个重载）、`getHwsignatgureData`、`copyHWSignatureData`。
 > 依赖这些方法的代码在 6.3 编译不过，需改用其他存储或放弃该能力。
-> 6.3 有 33 个 `FormAPI` 方法、7.1 有 39 个，其余方法两版一致，见 [6.3GA开发差异.md](../6.3GA开发差异.md) §4。
+> 6.3 有 33 个 `FormAPI` 方法、7.1 有 39 个，其余方法两版一致，见 [6.3GA开发差异.md](../../../63ga/03-扩展开发/6.3GA开发差异.md) §4。
 
 ## 1. 入口
 
@@ -66,7 +66,7 @@ DictAPI dictAPI = SDK.getDictAPI();
 
 ## 3. BOAPI：表单附件字段
 
-本机 6.3.GA.0808 的实际类型是 `com.actionsoft.bpms.commons.formfile.model.delegate.FormFile`。主表和子表都按各自记录 ID 调用 `getFiles`。PC 上传 20 字节文件时元数据为 32，SDK 读流与浏览器下载均为 20，需单独计算实际长度和摘要。见[主子表附件核验](../../mcp/6.3GA主子表附件建模与核验.md)。
+本机 6.3.GA.0808 的实际类型是 `com.actionsoft.bpms.commons.formfile.model.delegate.FormFile`。主表和子表都按各自记录 ID 调用 `getFiles`。PC 上传 20 字节文件时元数据为 32，SDK 读流与浏览器下载均为 20，需单独计算实际长度和摘要。见[主子表附件核验](../../../63ga/mcp/6.3GA主子表附件建模与核验.md)。
 
 BO 表的“表单附件”字段优先使用 `SDK.getBOAPI()`。附件由两部分组成：`FormFile`/`FormFileModel` 保存文件 ID、文件名、大小和业务关联等元数据，文件内容通过 `InputStream` 读写。不要把附件字段当作普通字符串字段，也不要直接修改附件字段值来代替附件 API。
 
@@ -224,7 +224,7 @@ try (InputStream input = SDK.getDCAPI().read(context)) {
 }
 ```
 
-完整的 DC 仓库、上传下载、临时文件和第三方对象存储说明见 [DC文件处理器.md](./DC文件处理器.md)。BO 附件字段优先使用 `BOAPI.getFiles/getFile/upFile`；已经取得明确 `DCContext` 或处理自定义仓库时使用 `DCAPI`。
+完整的 DC 仓库、上传下载、临时文件和第三方对象存储说明见 [DC文件处理器.md](DC文件处理器.md)。BO 附件字段优先使用 `BOAPI.getFiles/getFile/upFile`；已经取得明确 `DCContext` 或处理自定义仓库时使用 `DCAPI`。
 
 ## 5. DictAPI
 
@@ -302,5 +302,5 @@ JSONArray items = SDK.getDictAPI().queryValue(appId, dictKey);
 - [FormFileModel JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/bpms/commons/formfile/model/FormFileModel.html)
 - [DCAPI JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/sdk/local/api/DCAPI.html)
 - [DictAPI JavaDoc](https://helpcdn.awspaas.com/file/file/qa/aws-api-javadoc/com/actionsoft/sdk/local/api/DictAPI.html)
-- [DC文件处理器.md](./DC文件处理器.md)
+- [DC文件处理器.md](DC文件处理器.md)
 - [图片标识用代码上传示例](https://docs.awspaas.com/7#/article/1972843565740748802?bookId=1068976075155189760)

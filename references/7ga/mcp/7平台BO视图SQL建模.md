@@ -1,6 +1,6 @@
 # 7平台 BO视图SQL建模
 
-2026-12-10已在本机7平台完成实现、部署与真实验证。本文的“视图”是 `modelType=BO、entityType=VIEW` 的数据库视图，SQL决定字段；页面台账和流程视图使用 `modelType=DW`，见[7平台台账与数据视图](./7平台台账与数据视图.md)。6.3GA对应契约见[6.3GA BO视图SQL建模](./6.3GA%20BO视图SQL建模.md)。
+2026-12-10已在本机7平台完成实现、部署与真实验证。本文的“视图”是 `modelType=BO、entityType=VIEW` 的数据库视图，SQL决定字段；页面台账和流程视图使用 `modelType=DW`，见[7平台台账与数据视图](7平台台账与数据视图.md)。6.3GA对应契约见[6.3GA BO视图SQL建模](../../63ga/mcp/6.3GA%20BO视图SQL建模.md)。
 
 本轮使用 `${AWS7_HOME}`、Java17、MySQL，原生BO设计器依赖标记为7.1.GA，入口为 `http://localhost:8088/r/jd`。这是本机7的验收结果，不代表所有7.x补丁、数据库或远程环境已通过。远程7.2.1环境尚未部署本次制品。
 
@@ -121,7 +121,7 @@ VIEW独立调用原生路径，不进入TABLE的MAPS_SAVE，不以手写XML代�
 - 独立临时TABLE来源的增量更新保留原字段；普通账号保存被拒绝；既有来源BO模型摘要未变。
 - 临时视图及临时来源通过MCP DELETE清理；模型集合恢复到原有69项，数据库元数据确认4个临时实体均已不存在。没有修改既有来源BO数据或流程。
 
-脱敏记录见[7 BO视图验收证据](./examples/7-bo-view-verification-20261210.json)。复验脚本为[verify_7_bo_view.py](./examples/verify_7_bo_view.py)，覆盖CREATE、SQL-only UNION更新、默认值、重复apply、旧基线、非法参数、来源模型摘要及删除。脚本默认清理，传--keep可保留；PARTIAL时保留已知模型等待排查。
+脱敏记录见7 BO视图验收证据（未随包提供）。复验脚本为verify_7_bo_view.py（未随包提供），覆盖CREATE、SQL-only UNION更新、默认值、重复apply、旧基线、非法参数、来源模型摘要及删除。脚本默认清理，传--keep可保留；PARTIAL时保留已知模型等待排查。
 
 ```sh
 # 在mcp目录执行，交互输入管理员控制台SID；也支持AWS_MCP_SID环境变量。

@@ -110,7 +110,7 @@ if (!allowed) {
 
 `appendACResource`、`createPermission*`、`removeAC`、`removePermission*` 会改变授权状态。尤其 `removePermission(permissionId)` 会同时删除相关资源项和分配定义，必须限制到管理端、记录审计并明确回滚方案。一般业务请求只做权限判断，不动态修改权限模型。
 
-更完整的 AC 三元模型和注册方式见 [AC访问控制.md](./AC访问控制.md)。
+更完整的 AC 三元模型和注册方式见 [AC访问控制.md](AC访问控制.md)。
 
 ## 5. PortalAPI 会话和门户
 

@@ -23,7 +23,7 @@ boolean active = SDK.getAppAPI().isActive(dependencyAppId);
 | `getAppContext(appId)` | 读取 `AppContext` | App 不存在、未安装或不可用时处理空值/异常 |
 | `isActive(appId)` | 判断目标 App 是否启用 | 启用不表示其服务调用一定成功 |
 
-`callASLP/asynCallASLP` 属于应用服务调用，见 [自定义服务接口.md](./自定义服务接口.md)，不在本文重复。
+`callASLP/asynCallASLP` 属于应用服务调用，见 [自定义服务接口.md](自定义服务接口.md)，不在本文重复。
 
 ## 2. 读取配置
 
@@ -69,7 +69,7 @@ SDK.getAppAPI().setProperty(APP_ID, "sync.last.success", timestampText);
 - 不要依赖 App 属性实现可靠队列、精确计数、租约和断点续传。
 - 更新运行配置应保留操作者、原因和旧值等审计信息；敏感值不能写入普通日志。
 
-需要查询、事务、历史和并发控制的数据，应放入有明确模型与约束的 BO 或自建表。短期缓存使用合适的 Cache；调度互斥见 [定时任务.md](./定时任务.md)。
+需要查询、事务、历史和并发控制的数据，应放入有明确模型与约束的 BO 或自建表。短期缓存使用合适的 Cache；调度互斥见 [定时任务.md](定时任务.md)。
 
 ## 4. 敏感信息
 

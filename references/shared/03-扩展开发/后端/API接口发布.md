@@ -384,7 +384,7 @@ SOAP 响应为 XML Envelope。不要把官方示例中的 namespace 固定复制
 | 结果 | JSON/XML 或 SOAP XML | JSON/XML/自定义 |
 | 适用 | 异构系统集成 | 统一 AWS 用户身份的跨应用集成 |
 
-ASLP 的实现、注册、App 依赖以及 Session/Key/RSA HTTP 调用见 [自定义服务接口](./自定义服务接口.md)。
+ASLP 的实现、注册、App 依赖以及 Session/Key/RSA HTTP 调用见 [自定义服务接口](自定义服务接口.md)。
 
 ## 8. Agent 实现检查清单
 

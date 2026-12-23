@@ -107,9 +107,9 @@ try (Connection conn = rds.open();
 
 ## 关联
 
-- SDK 入口：[SDK与API索引.md](./SDK与API索引.md)
-- 本地数据库：[DBSql数据库操作.md](./DBSql数据库操作.md)
-- 流程自动节点：[流程服务任务.md](./流程服务任务.md)
-- 定时同步：[定时任务.md](./定时任务.md)
+- SDK 入口：[SDK与API索引.md](SDK与API索引.md)
+- 本地数据库：[DBSql数据库操作.md](DBSql数据库操作.md)
+- 流程自动节点：[流程服务任务.md](流程服务任务.md)
+- 定时同步：[定时任务.md](定时任务.md)
 
 资料核对日期：2026-09-23。本文的 `RDSAPI` 方法来自实际项目及当前平台代码用法，完整重载以部署版本 JavaDoc 为准。
