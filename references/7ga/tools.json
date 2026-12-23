@@ -175,6 +175,13 @@
       "dictKey"
     ]
   },
+  "dw_query": {
+    "action": "dw.query",
+    "readOnly": true,
+    "required": [
+      "dwViewId"
+    ]
+  },
   "form_configure_grid_dictionary": {
     "action": "form.configure.grid_dictionary",
     "readOnly": false,
@@ -191,6 +198,50 @@
       "formDefId",
       "fieldName",
       "dictKey"
+    ]
+  },
+  "form_grid_list": {
+    "action": "form.grid.list",
+    "readOnly": true,
+    "required": [
+      "taskInstanceId",
+      "boName"
+    ]
+  },
+  "form_grid_remove": {
+    "action": "form.grid.remove",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId",
+      "boName",
+      "rowId",
+      "revision",
+      "confirm"
+    ]
+  },
+  "form_grid_save": {
+    "action": "form.grid.save",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId",
+      "boName",
+      "values"
+    ]
+  },
+  "form_runtime_get": {
+    "action": "form.runtime.get",
+    "readOnly": true,
+    "required": [
+      "taskInstanceId"
+    ]
+  },
+  "form_runtime_save": {
+    "action": "form.runtime.save",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId",
+      "revision",
+      "values"
     ]
   },
   "get_process_status": {
