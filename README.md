@@ -4,12 +4,14 @@
 
 ## 安装
 
+从[私有发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.0)下载 `aws-bpm-platform-skill-v0.3.0.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.1](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.1) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
+
 使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。使用 Git 稀疏检出的安装器若选择 `--path .`，可能只得到根文件。推荐用以下完整检出方式，在仓库外执行。若目标存在，先比较本地改动，避免覆盖自定义内容。
 
 ```bash
 set -e
 stage=$(mktemp -d)
-git clone --depth 1 --branch v0.2.1 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
+git clone --depth 1 --branch v0.3.0 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
 cd "$stage/repo"
 python3 scripts/validate.py
 dest="${CODEX_HOME:-$HOME/.codex}/skills/aws-bpm-platform"

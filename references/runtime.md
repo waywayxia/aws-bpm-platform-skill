@@ -1,5 +1,18 @@
 # Skill、MCP 与 Java 应用如何配合
 
+## 本机环境检查
+
+在 Skill 根目录执行下列命令。`--runtime` 指向已审核的运行包目录，省略时先查 `AWS_BPM_RUNTIME`，再找与 Skill 同级的 `aws-bpm-platform-mcp`。离线检查只读文件，不执行目标目录中的程序，不读取口令，不联系平台。
+
+```sh
+python3 scripts/check_environment.py --version 7ga --runtime /path/to/aws-bpm-platform-mcp
+```
+
+- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.1)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
+- `CHECK_UV`、`SYNC_PYTHON` 时在目标环境准备 uv 和 Python 3.11+，进入运行包 `python` 目录执行 `uv sync --locked`。依赖安装需要正常的包源或本地缓存。
+- `RUN_DOCTOR` 时从运行包根目录执行 `python/.venv/bin/python -E -s python/examples/doctor_7.py`。`FILES_ONLY` 仅表明安装介质和实例目录匹配。核对实例及授权后，追加 `--live`，使用已登记的本实例钥匙串核对管理员环境、发布清单和只读 stdio。`READY` 仅确认独立进程，仍须核对宿主连接的 `tools/list`。
+- `INSTALL_AVAILABLE` 时使用运行包内的首次安装向导。`CHECK_KEYCHAIN` 由用户在本人终端登记，不能借用其他实例凭据。`CHECK_RELEASE_HISTORY` 先核对历史记录，确认首次发布后才可继续初始化。`UPGRADE_AVAILABLE` 在用户已授权的升级范围内按下文执行。`CHECK_UPGRADE_SNAPSHOT` 或其他 `CHECK_*` 先核实原因，禁止重复提交或全量覆盖。
+
 ## 先判断可用层级
 
 | 现场 | 能交付 | 验收条件 |
@@ -40,7 +53,7 @@
 
 ## 7.1GA 构建 4 业务工具
 
-先按 `tools/list` 核对可用性。仅在业务身份下对本人活动任务调用 `form_runtime_get`，从中取得字段权限、主表 `revision` 和子表 BO 名。`form_runtime_save` 带主表版本和可编辑字段 `values`，保存后复读。`form_grid_list` 返回行版本和编辑、移除权限。`form_grid_save` 每次保存一行，新增不带行号，修改须同时传 `rowId` 和行 `revision`。`form_grid_remove` 仅在明确授权时携带行标识、版本及 `confirm=REMOVE_ROW`。翻页写入沿用读到该行时的 `page` 和 `pageSize`。保存未确认时只读核验，避免重复新增。提交任务和正式意见另用 `task_complete`。
+先按 `tools/list` 核对可用性。仅在业务身份下对本人活动任务调用 `form_runtime_get`，从中取得字段权限、主表 `revision` 和子表 BO 名。`form_runtime_save` 带主表版本和可编辑字段 `values`，保存后复读。`form_grid_list` 返回行版本和编辑、移除权限。`form_grid_save` 每次保存一行，新增不带行号，修改须同时传 `rowId` 和行 `revision`。`form_grid_remove` 仅在明确授权时携带行标识、版本及 `confirm=REMOVE_ROW`。翻页写入沿用读到该行时的 `page` 和 `pageSize`。保存未确认时只读核验，避免重复新增。提交任务和正式意见另用 `complete_task`。
 
 `dw_query` 传 `dwViewId`，只读取当前身份可见数据。新建普通视图和流程视图都走新版 `CONSOLE_M_DW_DESIGNER_CONFIG_OPEN`，流程保留原组和 `dwType=0`，独立表单视图保留实体定义和 `dwType=1`。不使用旧 JQuery 设计页面。本机 7.1GA 升级后六项均通过业务 stdio 验证。
 

@@ -9,6 +9,7 @@ TASKS = {
     'model-read': ['model_list', 'model_discover'],
     'model-change': ['model_list', 'model_discover', 'model_plan', 'model_validate', 'model_apply'],
     'flow': ['check_start_permission', 'start_process_instance', 'list_my_tasks', 'complete_task', 'get_process_status'],
+    'runtime': ['form_runtime_get','form_runtime_save','form_grid_list','form_grid_save','form_grid_remove','dw_query'],
     'grid': ['describe_form', 'form_configure_grid_dictionary'],
     'app': ['app_get', 'app_restart'],
     'guard': ['diagnostic_txguard_rules', 'diagnostic_txguard_errors', 'diagnostic_transaction_snapshot'],
@@ -32,8 +33,8 @@ def inspect(version, task, data):
         t=by[k]; ann=t.get('annotations') or {}; schema=t.get('inputSchema')
         if ann.get('readOnlyHint') is None or ann.get('destructiveHint') is None or not isinstance(schema, dict):
             unknown.append(k)
-        elif (ann['readOnlyHint'] is not ref[k]['readOnly'] or ann['destructiveHint'] is not False
-              or ann.get('openWorldHint') is True or set(schema.get('required',[]))!=set(ref[k]['required'])):
+        elif (ann['readOnlyHint'] is not ref[k]['readOnly'] or ann['destructiveHint'] is not (k in {'form_grid_remove','app_restart'})
+              or bool(ann.get('openWorldHint')) != (version == '7ga' and k == 'app_restart') or set(schema.get('required',[]))!=set(ref[k]['required'])):
             conflicts.append(k)
     result = dict(version=version,task=task,visible=len(by),unsupported=unsupported,missing=missing,
                   review=conflicts,unverified=unknown,connected=data.get('connected','unknown'))
