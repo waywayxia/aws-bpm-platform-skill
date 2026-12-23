@@ -1,0 +1,38 @@
+# Skill、MCP 与 Java 应用如何配合
+
+## 先判断可用层级
+
+| 现场 | 能交付 | 验收条件 |
+|---|---|---|
+| 只有本 Skill | 设计、参数草案、差距分析、Java 实现和回退建议 | 明确写出尚未连接、未修改的对象 |
+| 已配置 MCP | 依据实际工具、授权与 Schema 读取或操作模型 | 先核对 `aws_gateway_status`、`tools/list`，以角色实际可见的工具为准 |
+| 有 Java 工程 | 修订事件、业务服务、控制器或 Handler，并构建测试 | 核对权威工程、JDK、依赖和 Gradle sourceSets |
+| 已部署应用 | 执行得到授权的验收场景 | 读取原生页面、审批意见、待办、业务记录或应用状态。构建成功不能代替验收 |
+
+调用路径为 Agent → 宿主已配置的 MCP → Python `aws-dynamic-mcp` → 平台 `com.awspaas.user.apps.tools.mcpserver` → Java Handler → SDK、业务应用或原生命令。安装 Skill 不会安装服务、授予管理员权限、登录平台或上传 JAR。浏览器办理、MCP 调用和 SDK 直调的事件边界可能不同。
+
+## 版本和路由
+
+| 核对点 | 6.3GA | 7.1GA |
+|---|---|---|
+| 参考目录 | [6.3 适配](63ga/mcp/6.3GA差异与适配.md) | [7 适配](7ga/mcp/7平台差异与适配.md) |
+| 常见基址 | `http://127.0.0.1:8088/portal` | `http://127.0.0.1:8088` |
+| 默认相对 CMD | `/r/jd`，最终路径只含一个 `/portal` | `/r/jd`，不拼接 6.3 上下文 |
+| Java | JDK 8，项目变量 `AWS63_PROJECT` 指向实际源码 | JDK 17，`AWS7_PROJECT` 指向 `通用脚手架/aws7` 或部署方指定工程 |
+| 参考工具清单 | [34 项](63ga/tools.json)，本机实时读取 | [44 项](7ga/tools.json)，本机已核对的发布版和 JAR 定义 |
+| 网格字典 | `form.grid_dictionary.configure`，必填含 `fieldName` | `form.configure.grid_dictionary`，当前必填清单不含 `fieldName` |
+| 新建流程草稿 | `processDefId` | 还需 `expectedMaxVersionNo`，先读版本清单 |
+
+以上为特定环境的契约快照，条数与版本名都不能识别平台补丁。先核对用户指定版本及目标平台，再查看网关。入口反常时停止登录和写入，不能在另一端口或版本重试凭据。JSON 索引按 MCP `toolName` 查 `action`、`required`、`readOnly`，只列顶层必填项。宿主调用实际列出的工具名，网关负责转为 Java `actionCode` 和工具版本。不能按点号替换规则猜名字。两版网格字典都叫 `form_configure_grid_dictionary`。
+
+## 现场预检与最小闭环
+
+1. 用 `aws_gateway_status({})` 看 `connected`、`capabilityVersion`、`toolCount`。`toolCount` 不含状态工具。若不可用，先确认所选 MCP 进程是否在线。不要整段输出错误正文。
+2. 按当前连接列出工具。工具少时先核对通道、身份和发布清单，再检查 Java Handler 是否注册、模型是否同步。普通办理通道看不到应用管理是正常限制。禁止改用其他身份绕过拒绝。
+3. **分析存量模型**。`model_list` 限定 `appId`、`modelType`，取得真实 ID 后 `model_discover`。流程说明用 `describe_process`，表单用 `describe_form`，查字段影响用 `model_impact`。同名多版本先查 `list_process_versions`。
+4. **变更模型**。确认有写权限及范围后再 `model_plan` → `model_validate` → `model_apply` → 重新 `model_discover`。计划和校验也可能产生记录。保留 `planId`，只向当前计划提交确需的确认值。遇到 `PARTIAL`、超时、基线过期时先回读。默认设计态，发布另行授权。
+5. **业务验证**。`check_start_permission` → `start_process_instance` → `list_my_tasks` → `complete_task` → `get_process_status`。正式意见和任务变化一起验收。总分总按[6.3 方案](63ga/mcp/6.3GA总分总预算与中断信号.md)或[7 方案](7ga/mcp/7平台总分总业务案例.md)处理。原生页面 CMD 监听必须通过真实页面复验。
+6. **Java 扩展**。优先在设计器可见的节点或流程注册，按 [包约定](shared/03-扩展开发/后端/代码组织与命名约定.md)维护 `event/controller/job/atform` 与根包 `Plugins`。检查 JAR、备份和目标应用，按[部署专题](shared/03-扩展开发/后端/Gradle脚手架与热部署.md)构建。仅授权部署时上传、重载并回读 `app_get`。`app_distribute` 会增加构建号。新工具还需 Handler、注册、Schema、服务端权限、同步定义和重新发现。
+7. **7 事务增强**。`diagnostic_txguard_rules` 看生效与草稿，`diagnostic_txguard_errors` 看异常历史，`diagnostic_transaction_snapshot` 看当前 JVM。前两者依赖 `com.awspaas.user.apps.txguard7`，活动快照依赖单独部署的观测 Agent。规则发布和回退由管理员页面完成。详见[日志与线程](7ga/mcp/7平台日志与线程定位.md)和[事务边界](shared/03-扩展开发/后端/事务与异常.md)。
+
+离线助手 [check_tools.py](../scripts/check_tools.py) 只读取标准输入中的 `tools/list` JSON，支持 `model-read`、`model-change`、`flow`、`grid`、`app`、`guard`。输入应去掉服务器前缀并保留工具声明，无需提供请求正文或认证材料。`CONTRACT_MATCH` 仅表示所查工具名称、顶层必填和基本注解匹配，不代表已授权。缺项、破坏性操作和未知声明需要复核。无 MCP 时直接使用本包文档，不能声称执行过现场操作。

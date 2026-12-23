@@ -108,7 +108,7 @@ VIEW独立调用原生路径，不进入TABLE的MAPS_SAVE，不以手写XML代�
 
 本机普通账号lisi拥有生成建模计划的工具授权，但没有原生控制台保存权限。实测UPDATE计划可生成，apply在原生检查处返回403，writeAttempted=false，视图未改。不要把“可以plan”当作“可以落模型”，也不要修改SID引导账号来绕过原生权限。部署和验收使用管理员控制台登录 `CONSOLE_ADMIN_LOGIN`；普通门户登录 `CLIENT_USER_LOGIN` 的admin会话不能替代控制台会话。
 
-备份位于本机 `${BPM_BACKUP_ROOT}/aws7-bo-view-20261210`，含变更前源码、运行JAR及工具定义。不修改6.3GA Java工程。
+备份位于本机 `${BPM_BACKUP_ROOT}`，含变更前源码、运行JAR及工具定义。不修改6.3GA Java工程。
 
 ## 已验证范围与复验
 

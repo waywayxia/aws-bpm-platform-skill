@@ -1,6 +1,15 @@
 # Reference index
 
-The references are grouped by platform version.
+先读[接入与版本选择](runtime.md)，再按任务查阅专题。共享目录也包含带版本标识的历史案例，按标题和段落核对适用范围。
+
+| 任务 | 6.3GA | 7.1GA |
+|---|---|---|
+| 表单 | [事件与权限](63ga/mcp/6.3GA表单事件与权限建模.md) | [事件与权限](7ga/mcp/7平台表单事件与权限建模.md) |
+| BO 视图 | [SQL 建模](63ga/mcp/6.3GA%20BO视图SQL建模.md) | [SQL 建模](7ga/mcp/7平台BO视图SQL建模.md) |
+| 台账 | [数据窗口](63ga/mcp/6.3GA数据窗口建模.md) | [数据视图](7ga/mcp/7平台台账与数据视图.md) |
+| 应用 | [应用生命周期](shared/01-建模/应用/应用生命周期建模.md) | [应用生命周期](7ga/mcp/7平台应用生命周期.md) |
+| 排查 | [流程卡住](shared/06-运维排错/流程卡住的排查.md) | [日志与线程](7ga/mcp/7平台日志与线程定位.md) |
+
 
 ## AWS 6.3GA
 

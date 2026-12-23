@@ -2181,7 +2181,7 @@
 ```json
 {
   "gridType": "AWSUI.CommonTable",
-  "gridConfigRefId": "cb5d95c1-4c51-4382-8e55-020ddaffaea7"
+  "gridConfigRefId": "a83c692d-e9fd-5fde-8561-f9a6c14b97dc"
 }
 ```
 

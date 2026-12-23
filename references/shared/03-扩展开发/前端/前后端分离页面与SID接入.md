@@ -77,7 +77,7 @@ http://localhost:8088/portal/apps/com.example.apps.demo/index.html?sid=@sid
 
 ### 盘点门户的企业微信入口
 
-6.3GA 非固定资产盘点门户从企业微信 SSO 直接回到 `/portal/apps/com.awspaas.user.apps.smoorecig.assets.nonstation.inventory/index.html` 时，页面可能不带 `sid`。只检查 URL 会把已登录的用户误判为未登录。盘点门户在初始化时先取 URL 查询参数 `sid`；缺失、空白或仍是 `@sid`、`<#sid>` 时，才读取当前页面可访问的 `AWSSESSIONID` Cookie。两者都不可用时展示登录引导，不发起业务请求。服务端会话失效不触发自动换号或重放。下节为仅使用 URL 参数的通用示例。
+6.3GA 非固定资产盘点门户从企业微信 SSO 直接回到 `/portal/apps/com.awspaas.user.apps.sampleorg.assets.nonstation.inventory/index.html` 时，页面可能不带 `sid`。只检查 URL 会把已登录的用户误判为未登录。盘点门户在初始化时先取 URL 查询参数 `sid`；缺失、空白或仍是 `@sid`、`<#sid>` 时，才读取当前页面可访问的 `AWSSESSIONID` Cookie。两者都不可用时展示登录引导，不发起业务请求。服务端会话失效不触发自动换号或重放。下节为仅使用 URL 参数的通用示例。
 
 如企业微信中仍提示登录，确认单点登录回跳后是否处于相同的浏览器上下文，以及 Cookie 的域、路径是否覆盖 `/portal/apps/` 下的入口。仅对 `/portal/r/` 生效的 Cookie 不会出现在首页的 `document.cookie` 中。`HttpOnly` Cookie 不允许脚本读取，应由平台提供受支持的会话入口，不要关闭保护或记录 Cookie 内容。
 

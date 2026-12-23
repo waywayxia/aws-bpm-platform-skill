@@ -103,7 +103,7 @@
 
 ```java
 ProcessInstance instance = SDK.getProcessAPI().createBOProcessInstance(
-        "obj_a7c812f0bfbd4342b27b4a65da07f9eb", user.getUID(), title);
+        "obj_6bd8cf0a00b1539f8460b73a960ca703", user.getUID(), title);
 SDK.getBOAPI().create("BO_EU_MCP_MODEL_PLAN", row, instance, user);
 ```
 

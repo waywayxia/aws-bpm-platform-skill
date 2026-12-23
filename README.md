@@ -1,15 +1,25 @@
-# AWS BPM Platform Skill
+# 炎黄盈动 AWS PaaS BPM Skill
 
-This repository contains a GitHub-ready Skill for AWS PaaS BPM work covering AWS 6.3GA and AWS 7.1GA.
+覆盖 6.3GA 和 7.1GA 的建模、业务验收、Java 扩展和排错。先从 [Skill 入口](SKILL.md)、[分版索引](references/INDEX.md) 和 [MCP / Java 接入](references/runtime.md) 开始。参考案例中的对象标识是示例，必须从目标平台重新读取。
 
-## Install
+## 安装
 
-Copy the repository contents into a directory named `aws-bpm-platform` under the skills directory used by your agent, or register the repository as a skill source according to the agent runtime's skill installation mechanism.
+使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。也可让支持 GitHub 安装的技能安装器选择仓库根目录 `.`，指定安装名 `aws-bpm-platform`。若目标存在，先比较本地改动，避免覆盖自定义内容。
 
-## Scope
+## 连接 Java 和 MCP
 
-The reference corpus is documentation-focused. It intentionally excludes platform installation directories, Gradle caches, JAR libraries, runtime logs, local database files, SID files, passwords, keychain data, and transient test-instance state.
+- 文档模式只需要本仓库。可直接提问「6.3GA 总分总如何等所有子计划完成」「7 平台如何只调整子表事件」。
+- 在线模式需部署对应版本的 Java `com.awspaas.user.apps.tools.mcpserver`、发布工具集并在宿主配置独立 MCP 进程。Python 网关、平台 SDK、Gradle、应用安装包、Agent 和认证配置均独立提供。文档内标为“未随包提供”的材料只在原工作区中可用。
+- 已具备配套运行工程时，用 `aws-dynamic-mcp --transport stdio --profile inspect` 进行本机只读接入。该选项需要本轮升级的运行工程，旧网关先检查 `--help`。6.3GA 用受信启动器注入本机 `/portal` 基址和独立配置。7.1GA 使用本机独立管理员配置。勿向 Skill 仓库写入凭据或启动器私有配置。该连接不提供写入工具。
+- 模型变更、普通办理、应用运维按任务使用不同授权连接。未连接运行时不能声称已建模、部署或通过验收。7 的事务增强证据限本机单节点。
 
-The 7.1GA conclusion is limited to the tested local single-node environment. It does not claim production-cluster, all-patch, mobile, cross-database, attachment, asynchronous, external-service, or institutional-compliance coverage.
+## 离线验证
 
-文档中标为「未随包提供」的源码、脚本、截图和附件仅在原工作区可用。案例标识不适合直接用于其他环境。
+使用 Python 3.11 及以上版本，在本目录执行。第二条的输入为宿主导出的脱敏工具清单，文件由调用方提供。
+
+```bash
+python3 scripts/validate.py
+python3 scripts/check_tools.py --version 63ga --task model-read < tools-list.json
+```
+
+预检只比较名称、必填参数和只读等声明，不连接平台，不测试权限，不执行写操作。参考清单包含 6.3GA 的 34 项和 7.1GA 的 44 项，实际会话可能只暴露其中一部分。仅在私有范围维护，公开前需另行审核内部案例和历史提交。

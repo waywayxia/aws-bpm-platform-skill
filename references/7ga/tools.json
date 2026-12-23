@@ -1,0 +1,318 @@
+{
+  "app_create": {
+    "action": "app.create",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "name"
+    ]
+  },
+  "app_distribute": {
+    "action": "app.distribute",
+    "readOnly": false,
+    "required": [
+      "appId"
+    ]
+  },
+  "app_get": {
+    "action": "app.get",
+    "readOnly": true,
+    "required": [
+      "appId"
+    ]
+  },
+  "app_install": {
+    "action": "app.install",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "sha256"
+    ]
+  },
+  "app_plugin_listener_get": {
+    "action": "app.plugin_listener.get",
+    "readOnly": true,
+    "required": [
+      "appId"
+    ]
+  },
+  "app_plugin_listener_set": {
+    "action": "app.plugin_listener.set",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "pluginListener",
+      "expectedPluginListener",
+      "confirm"
+    ]
+  },
+  "app_restart": {
+    "action": "app.restart",
+    "readOnly": false,
+    "required": [
+      "appId"
+    ]
+  },
+  "app_upgrade": {
+    "action": "app.upgrade",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "sha256"
+    ]
+  },
+  "app_upload_package": {
+    "action": "app.package.upload",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "contentBase64"
+    ]
+  },
+  "check_start_permission": {
+    "action": "process.start.check",
+    "readOnly": true,
+    "required": [
+      "processDefId"
+    ]
+  },
+  "claim_task": {
+    "action": "task.claim",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId",
+      "operation"
+    ]
+  },
+  "collaborate_task": {
+    "action": "task.collaborate",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId",
+      "operation",
+      "comment"
+    ]
+  },
+  "complete_task": {
+    "action": "task.complete",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId"
+    ]
+  },
+  "create_process_draft": {
+    "action": "process.version.create_draft",
+    "readOnly": false,
+    "required": [
+      "processDefId",
+      "expectedMaxVersionNo"
+    ]
+  },
+  "describe_form": {
+    "action": "form.describe",
+    "readOnly": true,
+    "required": []
+  },
+  "describe_process": {
+    "action": "process.describe",
+    "readOnly": true,
+    "required": [
+      "processDefId"
+    ]
+  },
+  "diagnostic_log_files": {
+    "action": "diagnostic.log.files",
+    "readOnly": true,
+    "required": []
+  },
+  "diagnostic_log_tail": {
+    "action": "diagnostic.log.tail",
+    "readOnly": true,
+    "required": []
+  },
+  "diagnostic_process_snapshot": {
+    "action": "diagnostic.process.snapshot",
+    "readOnly": true,
+    "required": [
+      "processInstanceId"
+    ]
+  },
+  "diagnostic_thread_snapshot": {
+    "action": "diagnostic.thread.snapshot",
+    "readOnly": true,
+    "required": []
+  },
+  "diagnostic_transaction_snapshot": {
+    "action": "diagnostic.transaction.snapshot",
+    "readOnly": true,
+    "required": []
+  },
+  "diagnostic_txguard_errors": {
+    "action": "diagnostic.txguard.errors",
+    "readOnly": true,
+    "required": []
+  },
+  "diagnostic_txguard_rules": {
+    "action": "diagnostic.txguard.rules",
+    "readOnly": true,
+    "required": []
+  },
+  "dictionary_create": {
+    "action": "dictionary.create",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "dictKey",
+      "name",
+      "items"
+    ]
+  },
+  "dictionary_get": {
+    "action": "dictionary.get",
+    "readOnly": true,
+    "required": [
+      "appId",
+      "dictKey"
+    ]
+  },
+  "form_configure_grid_dictionary": {
+    "action": "form.configure.grid_dictionary",
+    "readOnly": false,
+    "required": [
+      "formDefId",
+      "sourceBo",
+      "columns"
+    ]
+  },
+  "form_configure_key_dictionary": {
+    "action": "form.configure.key_dictionary",
+    "readOnly": false,
+    "required": [
+      "formDefId",
+      "fieldName",
+      "dictKey"
+    ]
+  },
+  "get_process_status": {
+    "action": "process.status.get",
+    "readOnly": true,
+    "required": [
+      "processInstanceId"
+    ]
+  },
+  "grant_start_permission": {
+    "action": "process.start.grant",
+    "readOnly": false,
+    "required": [
+      "appId",
+      "processDefId"
+    ]
+  },
+  "list_my_tasks": {
+    "action": "task.list.mine",
+    "readOnly": true,
+    "required": []
+  },
+  "list_process_versions": {
+    "action": "process.version.list",
+    "readOnly": true,
+    "required": [
+      "processDefId"
+    ]
+  },
+  "model_apply": {
+    "action": "model.apply",
+    "readOnly": false,
+    "required": [
+      "planId"
+    ]
+  },
+  "model_discover": {
+    "action": "model.discover",
+    "readOnly": true,
+    "required": [
+      "modelType",
+      "modelId"
+    ]
+  },
+  "model_impact": {
+    "action": "model.impact",
+    "readOnly": true,
+    "required": [
+      "boName"
+    ]
+  },
+  "model_list": {
+    "action": "model.list",
+    "readOnly": true,
+    "required": []
+  },
+  "model_plan": {
+    "action": "model.plan",
+    "readOnly": false,
+    "required": [
+      "modelType"
+    ]
+  },
+  "model_validate": {
+    "action": "model.validate",
+    "readOnly": false,
+    "required": [
+      "planId"
+    ]
+  },
+  "org_bootstrap": {
+    "action": "org.bootstrap",
+    "readOnly": false,
+    "required": []
+  },
+  "org_create_department": {
+    "action": "org.department.create",
+    "readOnly": false,
+    "required": [
+      "companyId",
+      "deptName"
+    ]
+  },
+  "org_create_role": {
+    "action": "org.role.create",
+    "readOnly": false,
+    "required": [
+      "roleName"
+    ]
+  },
+  "org_create_user": {
+    "action": "org.user.create",
+    "readOnly": false,
+    "required": [
+      "uid",
+      "deptId",
+      "roleId"
+    ]
+  },
+  "revoke_process": {
+    "action": "process.revoke",
+    "readOnly": false,
+    "required": [
+      "processInstanceId",
+      "expectedActiveTaskId",
+      "reason"
+    ]
+  },
+  "start_process_instance": {
+    "action": "instance.start",
+    "readOnly": false,
+    "required": [
+      "processDefId"
+    ]
+  },
+  "undo_task": {
+    "action": "task.undo",
+    "readOnly": false,
+    "required": [
+      "taskInstanceId",
+      "expectedActiveTaskId",
+      "reason"
+    ]
+  }
+}

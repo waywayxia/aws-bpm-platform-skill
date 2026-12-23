@@ -292,7 +292,7 @@ if (isNew) templateFile = FormDesignUtil.getTemplateFileJSON(...);   // 生成 .
 `{"tablet":"","pc":"MCP探针-MCP新建验证表单.htm","mobile":"MCP探针-MCP新建验证表单_m.htm"}`。
 返回仍是 `{"result":"ok","data":{"indexs":{…}}}`。
 
-实测：以新 UUID `49414766-bfa7-42e6-a487-6be5e856a49f` 新建「MCP新建验证表单」，
+实测：以新 UUID `87974a6e-9ce3-5bb8-94ce-b75a4c1486e5` 新建「MCP新建验证表单」，
 得到 4824 字节的 XML、1 个 `formItem`、无栅格，`PLUS_GETJSON` 立即可读；
 `CONSOLE_M_FORM_DESIGN_REMOVE` 删除后 XML 与两个 `.htm` 模板一并清理。
 
@@ -359,8 +359,8 @@ if (isNew) templateFile = FormDesignUtil.getTemplateFileJSON(...);   // 生成 .
 
 ### 4.2 表单（含对 BO 的连带写入）
 
-探针现场：表单 `8feb4901-3e7f-4755-9a49-72d24e01877d`（`MCP探针表单`，分类 `MCP探针`），
-绑定 BO `5083bacf-2a15-4a76-b2fd-942d459f1c11`（`BO_EU_MCP_PROBE_APPLY_BO`，初始 2 个字段）。
+探针现场：表单 `831620f1-210d-5101-9417-b549bce11dc8`（`MCP探针表单`，分类 `MCP探针`），
+绑定 BO `2d4003be-09d5-5ffe-b4c2-5778c17ec341`（`BO_EU_MCP_PROBE_APPLY_BO`，初始 2 个字段）。
 全部通过 `CONSOLE_M_FORM_DESIGNER_SAVE`（`formItemId=""`）驱动：
 
 | 步骤 | 请求要点 | 结果 |
@@ -474,7 +474,7 @@ BO 字段：`length`（TEXT 64 / NUMBER 128 / 其它按类型）、`nullable=tru
               { "name": "PROBE_AMOUNT", "component": "Number" } ] }
 ```
 
-结果：表单 `c346bb22-ed0c-415d-8fde-d88605a973e0`（「MCP最小入参验证表单」，分类
+结果：表单 `2ca5fc41-9fa2-5774-b9fc-4ef2748f22e0`（「MCP最小入参验证表单」，分类
 `MCP探针`）。`PLUS_GETJSON` 回读 10 个字段（2 业务 + 8 系统），`layout`/`layoutMobile`
 各 2 个容器；`model.list` 与 `model.discover` 立即可见；原 BO 字段未变。
 
@@ -488,8 +488,8 @@ BO 字段：`length`（TEXT 64 / NUMBER 128 / 其它按类型）、`nullable=tru
               { "name": "DEMO_AMOUNT", "title": "金额", "component": "Number" } ] }
 ```
 
-结果：新建 BO `b9cbac93-2be0-41dd-ad87-260bafdd57a0`（`BO_EU_MCP_MINIMAL_DEMO`，
-2 个字段）和表单 `1a5b354c-d7be-4079-8bc5-2371e5fa215f`（「MCP最小入参演示表单」）。
+结果：新建 BO `f1d73616-4b09-5486-b3e2-fe31c869aa11`（`BO_EU_MCP_MINIMAL_DEMO`，
+2 个字段）和表单 `50f79bb7-4afe-5215-bf41-8001f5736472`（「MCP最小入参演示表单」）。
 表单回读 8 个系统字段 + 2 个业务字段；BO 的 `target=BPM本地数据源`、
 `boTypeLabel=表(Table)`，分类 `MCP探针`。
 
@@ -520,10 +520,10 @@ BO 字段：`length`（TEXT 64 / NUMBER 128 / 其它按类型）、`nullable=tru
 
 2026-11-06 用 MCP 工具链跑通 `model.plan` → `model.apply`，一次保存同时新建 BO 和表单：
 
-- 计划 `f58c1675-b30e-4a8f-82d5-cd1890a75fc5`，最小入参只给表单标题、`boName`/`boTitle`、
+- 计划 `a3edda48-e55f-54c0-8a18-bb6b220e9452`，最小入参只给表单标题、`boName`/`boTitle`、
   分类和应用，以及两个字段的 `name`/`title`/`component`；
-- 表单 `d0c5ccea-a2aa-4dc6-bdba-b529b21c9da8`「MCP Apply 演示表单」；
-- BO `a1e4ab12-5333-4727-9793-8943a86b0bb5`（`BO_EU_MCP_APPLY_DEMO`），字段
+- 表单 `ba05e1bf-74eb-5ef2-88f3-2af19c8c759d`「MCP Apply 演示表单」；
+- BO `34b6656f-10ad-54b4-b93c-26d71322ed0d`（`BO_EU_MCP_APPLY_DEMO`），字段
   `APPLY_NAME` / `APPLY_AMOUNT`；
 - `apply` 返回 `APPLIED`，`models` 中 FORM 与 BO 都是 `VERIFIED`，`errors` 为空；
 - 回读 `define` 的 `fields` 里 `APPLY_NAME` 的 label 是 `Apply Name`，标题也保留了空格。
@@ -549,24 +549,24 @@ BO 字段：`length`（TEXT 64 / NUMBER 128 / 其它按类型）、`nullable=tru
 
 **UPDATE 与确认令牌（FORM）**
 
-- 新建表单 `b3587df4-9053-49dd-8174-6336fba706e7` + BO `069140c4-df99-47c4-bbdd-50cf413a4349`，
+- 新建表单 `50e119f9-77dc-53ee-b64a-d56561a3facd` + BO `2a6f0e69-b68a-5d01-a4e0-f5f4cde01f04`，
   UPDATE 最小入参加 `DEMO_NOTE` 并改标签；`model.plan` 返回 `requiresConfirmation=true`，
   带 `confirmToken` 的 `model.apply` 返回 `APPLIED`，回读标签、3 列 layout、BO 3 列都正确。
 - 负向：同一表单再生成 UPDATE 计划，不传 token 返回
   `CONFIRMATION_REQUIRED`（「计划需要确认令牌：请传 model.plan 返回的 confirmToken」）。
 - 期间发现 UPDATE 最小入参不带 `boName`/`boModelId` 时 apply 会报 `INVALID_ARGUMENT`。
   修复：`ModelApplyService` 从基线 define 的 `formConfig.boDefId` 取回退 BO id，再按
-  `BOCache.getModel` 解析。复验表单 `189baae2-e85c-48e6-af39-df910560e701` +
-  BO `5a99d910-d7ea-41d4-bee9-8161be3f6010`：UPDATE 不带 boName，加 `U_NOTE`、改标签，
+  `BOCache.getModel` 解析。复验表单 `f7d2bf7b-00ee-5c75-922e-d6a781ae729c` +
+  BO `e18eb8d7-f4a6-55d1-9864-541625e50b1b`：UPDATE 不带 boName，加 `U_NOTE`、改标签，
   `APPLIED`，layout/BO 均 3 列。
 - 两组测试表单/BO 均已删除。
 
 **BO 单独 apply**
 
-- CREATE：计划 `1a3d8f3e-d101-4965-b76c-8a4e38ebd4e5` → BO
-  `e54bd28e-0935-47c9-980e-dd7258b44463`（`BO_EU_MCP_BOAPPLY_DEMO`），字段
+- CREATE：计划 `89242769-da88-5c51-9f86-1d5ba9a639a5` → BO
+  `86993636-1b6a-59bb-8c00-97ca2d85d55e`（`BO_EU_MCP_BOAPPLY_DEMO`），字段
   `BO_NAME` TEXT(64)、`BO_AMOUNT` NUMBER(128)，`APPLIED` / `VERIFIED`。
-- UPDATE：计划 `449e7768-f865-465e-b57c-8e984b4d0103`，加 `BO_NOTE` TEXT(128)、
+- UPDATE：计划 `8ef4610c-7abc-5e8a-b3fc-383b8e6ce321`，加 `BO_NOTE` TEXT(128)、
   改 `BO_NAME` 标签；`requiresConfirmation=true`，带 token 后 `APPLIED`；回读 3 个字段，
   已有字段的 `id` 保持不变。
 - 测试 BO 已删除，无残留。
@@ -672,7 +672,7 @@ FORM UPDATE 时，`ModelApplyService` 用基线表单的业务字段与最小入
 
 ### 6.10 子表（grid）MVP 实测（7.1 GA）
 
-参考表单：`70d524e3-9ffa-46ca-af9f-6c6b78de26a2`（应用
+参考表单：`4c975a76-3317-58ff-b203-0e1acda38063`（应用
 `com.awspaas.user.apps.way.demo`，分类 `测试模型`），三张 BO：
 父表 `BO_EU_WAY_DEMO_TEST1`、主表子表 `BO_EU_1773392993784`、
 嵌套子表 `BO_EU_1781771632818`。
@@ -680,7 +680,7 @@ FORM UPDATE 时，`ModelApplyService` 用基线表单的业务字段与最小入
 **结构要点**
 
 - 主表子表在 `formConfig.grids[]`，`id` 就是 formItemId（实测
-  `e016690d-a19f-436f-af5c-73fee122c392`），`parentFormItemId=""`。
+  `9522a0aa-9294-5db7-b9a4-f7f3e2914702`），`parentFormItemId=""`。
 - 嵌套子表在 `formConfig.fieldGrids{}`，键是嵌套 grid 的 id，
   `parentFormItemId` 指向外层 grid 的 id；它不出现在 `fields` 或外层
   `columnModel` 里。
@@ -696,8 +696,8 @@ FORM UPDATE 时，`ModelApplyService` 用基线表单的业务字段与最小入
 ```jsonc
 "grids": [{
   "title": "明细",
-  "boModelId": "8603bfac-9225-4806-bcec-a841bcdff34e",
-  "templateFormId": "70d524e3-9ffa-46ca-af9f-6c6b78de26a2",
+  "boModelId": "f1db82dd-f754-58e5-add2-4092bcdd07c2",
+  "templateFormId": "4c975a76-3317-58ff-b203-0e1acda38063",
   "fields": [
     {"name": "F_HILYK6VB", "title": "单行文本", "component": "Text"}
   ]
@@ -1235,7 +1235,7 @@ ERROR0500 活动节点必须有一条入线和一条出线
 
 ```text
 创建流程时我写入的  processGroupId = obj_8bafc4537c2b4ce8aa4c...
-平台保存后实际的    processGroupId = obj_bf79d5620730407b9503ba442810a745   ← 被改写
+平台保存后实际的    processGroupId = obj_106064f70c2f52f9a8b489f36f4ef6b6   ← 被改写
 
 用「我写入的值」删除  → msg:""      目录仍在   ❌
 用「平台的实际值」删除 → msg:"删除成功" 目录消失   ✅
@@ -1279,8 +1279,8 @@ PROCESS_REMOVE(appId, gid)      // 检查返回的 msg == "删除成功"
 而 `elements` / `page` / `processProperties` 完全稳定。
 
 ```text
-第 1 次: uuid = obj_26d1e27183e24a26bcfdbba615c9a580
-第 2 次: uuid = obj_7eac39bb24a145679e5ed077a74bb482   ← 变了
+第 1 次: uuid = obj_dae81f474930505ab91319689e3f3931
+第 2 次: uuid = obj_f547d409993e54ceb2508b2da0f4ab69   ← 变了
 其余键:  全部相同
 ```
 
@@ -1350,7 +1350,7 @@ PROCESS_REMOVE(appId, gid)      // 检查返回的 msg == "删除成功"
 磁盘上的体现（`repository/process/<versionId>/<versionId>.bpmn`）：
 
 ```text
-目录名 = obj_63062d3c87424111909e6225ba9e34d   ← versionId，稳定
+目录名 = obj_14669bf3e17a5098a0da7938c1ffcea   ← versionId，稳定
   ├─ obj_....bpmn        当前版  processDefId = obj_63062d...
   └─ obj_..._1.bpmn ...  历史快照（同一 processDefId 的历次保存）
 ```
@@ -1392,8 +1392,8 @@ DELETE : 删除前枚举该 groupId 下的全部成员，
 **① `define.uuid` 每次读取都是新的随机值**
 
 ```text
-第1次 discover: uuid = obj_2f3dd8a788ac4668a92ffac1fa34d43a
-第2次 discover: uuid = obj_96bb9b27ddd249e4a36f095fcbe57366   ← 完全不同
+第1次 discover: uuid = obj_5be9699776915f4b857b3df2ce2d0e51
+第2次 discover: uuid = obj_ddc51d3a11b05907be8cfd6c20e9057c   ← 完全不同
 ```
 
 它**与流程无关**，只是平台读取时随手生成的。
@@ -1741,9 +1741,9 @@ linkerType="broken"        → 正常，配合 lineStyle 里的
 
 | 分类 | 权限组 | id |
 |---|---|---|
-| 系统 | 管理员组 | `ff6a0ce9-1a01-4091-b8c2-7eb3547b0c31` |
-| 用户 | PAL专业用户 | `5cd55d85-fe90-4c35-9fbd-84de5b43281c` |
-| 用户 | 普通用户 | `81bac52c-170a-46d0-9aff-8aa8a25b26c4` |
+| 系统 | 管理员组 | `20dcaf23-fe09-5adc-bdbb-675a3a2c3189` |
+| 用户 | PAL专业用户 | `25652d5c-025d-53b1-8ae6-95e382622b37` |
+| 用户 | 普通用户 | `b6fbadf4-bf46-52f8-a68e-fe0c3775f2dd` |
 
 **授权**：
 
@@ -1922,8 +1922,8 @@ apps/install/{appId}/repository/process/{processDefId}/{processDefId}.bpmn
 实测证据——同一应用、两个不同流程名，骨架返回**完全相同**的 `groupId`：
 
 ```text
-processName=测试甲  → processGroupId=obj_10e52be3346c403db36ffc57a099a0d7
-processName=测试乙  → processGroupId=obj_10e52be3346c403db36ffc57a099a0d7   ← 同一个
+processName=测试甲  → processGroupId=obj_04733bfd71bb53c8aa5f9eb4909060ca
+processName=测试乙  → processGroupId=obj_04733bfd71bb53c8aa5f9eb4909060ca   ← 同一个
 ```
 
 **所以只要照搬骨架的 `groupId`，用同一骨架创建的所有流程都会挤进同一个分组。**

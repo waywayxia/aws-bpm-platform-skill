@@ -1,5 +1,7 @@
 # AWS Dynamic MCP Server
 
+Skill 接入见[双版本导出与运行时联调](../../runtime.md)。新增 `--profile inspect` 仅用于本机 stdio 只读连接。服务端实际权限和工具定义仍须核对。
+
 7 平台跨终端复用管理员登录、更新或删除保存项、排查 `KEYCHAIN_UNAVAILABLE` 时，见[macOS 钥匙串管理](../../7ga/mcp/7平台应用生命周期.md#macos-钥匙串管理)。
 
 7.1GA 应用管理的授权范围、审计与只读预检见[管理服务账号的授权范围与审计](../../7ga/mcp/7平台应用生命周期.md#管理服务账号的授权范围与审计)。
@@ -163,7 +165,7 @@ POST {BPM地址前缀}/r/jd
 
 ## 6.3GA 多人审批和认领
 
-本机 `MCP_MODELING_V1` 已回读 **29 项**。`model.plan` 支持个人抢先接收 `firstReceive`、并签退回 `parallelReturn` 和角色共享 `claimRole`。`task.list.mine` 可选 `includeClaimable:true`，`task.claim` 负责接收、认领与交回。`process.status.get` 的管理员历史查询同时返回活动任务归属。见[18 笔实测与复验](../02-流程引擎/任务分配与认领.md)及建模样本（未随包提供）。
+本机 `MCP_MODELING_V1` 最新只读回读 **34 项**，29 项为历史阶段。`model.plan` 支持个人抢先接收 `firstReceive`、并签退回 `parallelReturn` 和角色共享 `claimRole`。`task.list.mine` 可选 `includeClaimable:true`，`task.claim` 负责接收、认领与交回。`process.status.get` 的管理员历史查询同时返回活动任务归属。见[18 笔实测与复验](../02-流程引擎/任务分配与认领.md)及建模样本（未随包提供）。
 
 ## 6.3GA 转办、委托和加减签
 
@@ -813,7 +815,7 @@ FORM 最小入参可选 `grids` 生成多个主表子表：需 `templateFormId` 
 `published` 字段），不会出现 `PUBLISHED`。
 
 写入计划前必须先创建维护视图的流程实例，否则大文本字段无法保存。本实例的维护流程是
-`obj_a7c812f0bfbd4342b27b4a65da07f9eb`：
+`obj_6bd8cf0a00b1539f8460b73a960ca703`：
 
 ```java
 ProcessInstance instance = SDK.getProcessAPI()

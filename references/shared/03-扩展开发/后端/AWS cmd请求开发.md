@@ -647,7 +647,7 @@ String downloadUrl = context.getDownloadURL();
 
 ### 正式卡片单条查询与附件地址
 
-6.3GA 盘点应用的 `com.awspaas.user.apps.smoorecig.assets.nonstation.card.asset_detail` 通过 `/portal/r/jd` 接收表单编码的 `sid` 及 `assetCode` 或 `barcode`。参见浏览器调用示例（未随包提供）。本地标签打印内容为 `AS_NN_ID`，无需计划号或任务号。先限定当前用户保管或归口管理、未删除，再按编码精确匹配，读取至多两条做唯一性判断。零条与无权访问统一返回 `NOT_FOUND`，同码多条返回 `AMBIGUOUS_ASSET_CODE`。成功时 `data` 是单个对象。`ledger_list` 的 `keyword` 仍按名称及编码模糊搜索，不能用其首条代替精确查询。
+6.3GA 盘点应用的 `com.awspaas.user.apps.sampleorg.assets.nonstation.card.asset_detail` 通过 `/portal/r/jd` 接收表单编码的 `sid` 及 `assetCode` 或 `barcode`。参见浏览器调用示例（未随包提供）。本地标签打印内容为 `AS_NN_ID`，无需计划号或任务号。先限定当前用户保管或归口管理、未删除，再按编码精确匹配，读取至多两条做唯一性判断。零条与无权访问统一返回 `NOT_FOUND`，同码多条返回 `AMBIGUOUS_ASSET_CODE`。成功时 `data` 是单个对象。`ledger_list` 的 `keyword` 仍按名称及编码模糊搜索，不能用其首条代替精确查询。
 
 `data.fields` 返回 `BO_EU_AS_NN_AN_CARD` 当前行的全部物理列，共 25 个业务字段和 9 个系统字段。数据库空值保留为 JSON `null`，空字符串仍为 `""`。后续新增并落表的字段随接口返回，前端不应依赖固定列数或顺序。字典名称和 `data.attachments` 仍在 `fields` 外单独返回。
 

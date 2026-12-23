@@ -1,16 +1,25 @@
 ---
 name: aws-bpm-platform
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
   Java event extensions, transaction diagnostics, or audit/compliance changes.
+  适用于炎黄盈动 AWS PaaS 的流程建模、表单脚本、会签、字典、数据窗口、MCP 接入、Java 二开和运维排错。
   It covers AWS 6.3GA and 7.1GA with explicit version separation, evidence-first
   verification, safe MCP operations, and rollback-aware troubleshooting.
 ---
 
 # AWS BPM Platform Skill
+
+## 开始任务
+
+先读 [运行时接入与任务路由](references/runtime.md) 和 [版本索引](references/INDEX.md)。按目标版本只读相关专题，中文提问用中文交付。AWS 指炎黄盈动平台。不要为 Amazon Web Services 任务使用本技能。
+
+- 未连接时交付设计和待验证步骤。连接时先查状态、工具名、参数 Schema、作用域，再按任务选用对应只读、业务、建模或应用管理连接。
+- Java 应用提供服务端实现。不要从参考文档中拷贝历史应用 ID、账号、会话、主机或测试单号。脚本或运行包缺失时先说明依赖，不能凭 Skill 中的示例断言已部署。
+- 原项目有 `AGENTS.md` 时遵循项目约定。只更新用户授权维护的源文档；不要写入安装后的 Skill 副本。
 
 ## Purpose
 
@@ -38,7 +47,7 @@ Never reuse 6.3GA paths, command transport, Java signatures, form APIs, event na
 7. After every write, read back the model, application state, task state, formal comments, BO rows, logs, or tool catalog as appropriate.
 8. Treat timeouts and unknown responses as unknown outcomes. Do not replay automatically.
 9. Record measured evidence, static evidence, and unverified assumptions separately.
-10. Update the relevant topic and the operations index in the same delivery.
+10. When maintaining the source knowledge base, update the relevant topic and the operations index in the same delivery.
 
 ## Modeling guidance
 
