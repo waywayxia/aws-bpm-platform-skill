@@ -19,7 +19,7 @@
 | 常见基址 | `http://127.0.0.1:8088/portal` | `http://127.0.0.1:8088` |
 | 默认相对 CMD | `/r/jd`，最终路径只含一个 `/portal` | `/r/jd`，不拼接 6.3 上下文 |
 | Java | JDK 8，项目变量 `AWS63_PROJECT` 指向实际源码 | JDK 17，`AWS7_PROJECT` 指向 `通用脚手架/aws7` 或部署方指定工程 |
-| 参考工具清单 | [34 项](63ga/tools.json)，本机实时读取 | [50 项候选](7ga/tools.json)，构建 3 已发布 44 项，构建 4 增加 6 项 |
+| 参考工具清单 | [34 项](63ga/tools.json)，本机实时读取 | [50 项](7ga/tools.json)，构建 3 已发布 44 项，构建 4 增加 6 项 |
 | 网格字典 | `form.grid_dictionary.configure`，必填含 `fieldName` | `form.configure.grid_dictionary`，当前必填清单不含 `fieldName` |
 | 新建流程草稿 | `processDefId` | 还需 `expectedMaxVersionNo`，先读版本清单 |
 
@@ -38,8 +38,10 @@
 离线助手 [check_tools.py](../scripts/check_tools.py) 只读取标准输入中的 `tools/list` JSON，支持 `model-read`、`model-change`、`flow`、`grid`、`app`、`guard`。输入应去掉服务器前缀并保留工具声明，无需提供请求正文或认证材料。`CONTRACT_MATCH` 仅表示所查工具名称、顶层必填和基本注解匹配，不代表已授权。缺项、破坏性操作和未知声明需要复核。无 MCP 时直接使用本包文档，不能声称执行过现场操作。
 
 
-## 7.1GA 构建 4 候选工具
+## 7.1GA 构建 4 业务工具
 
 先按 `tools/list` 核对可用性。仅在业务身份下对本人活动任务调用 `form_runtime_get`，从中取得字段权限、主表 `revision` 和子表 BO 名。`form_runtime_save` 带主表版本和可编辑字段 `values`，保存后复读。`form_grid_list` 返回行版本和编辑、移除权限。`form_grid_save` 每次保存一行，新增不带行号，修改须同时传 `rowId` 和行 `revision`。`form_grid_remove` 仅在明确授权时携带行标识、版本及 `confirm=REMOVE_ROW`。翻页写入沿用读到该行时的 `page` 和 `pageSize`。保存未确认时只读核验，避免重复新增。提交任务和正式意见另用 `task_complete`。
 
-`dw_query` 传 `dwViewId`，只读取当前身份可见数据。新建普通视图和流程视图都走新版 `CONSOLE_M_DW_DESIGNER_CONFIG_OPEN`，流程保留原组和 `dwType=0`，独立表单视图保留实体定义和 `dwType=1`。不使用旧 JQuery 设计页面。候选版分段测试通过，升级发布后再验证完整调用。
+`dw_query` 传 `dwViewId`，只读取当前身份可见数据。新建普通视图和流程视图都走新版 `CONSOLE_M_DW_DESIGNER_CONFIG_OPEN`，流程保留原组和 `dwType=0`，独立表单视图保留实体定义和 `dwType=1`。不使用旧 JQuery 设计页面。本机 7.1GA 升级后六项均通过业务 stdio 验证。
+
+已获授权的 Agent 可在配套 MCP 源码仓运行 `python/.venv/bin/python -E -s python/examples/upgrade_7.py` 预检，带 `--apply` 时自动完成本机 1.0.3 到 1.0.4 升级与六项增量同步。只支持已登记本机实例、受控安装包和已知发布基线。发现工具额外变动或写入结果不明时先回读，禁止自动重放。
