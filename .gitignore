@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+*.jar
+*.app
+.env
+.env.*
+__pycache__/
+.venv/
+.gradle/
+build/

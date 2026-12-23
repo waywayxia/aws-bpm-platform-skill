@@ -1,0 +1,96 @@
+---
+name: aws-bpm-platform
+version: 0.1.0
+description: >-
+  Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
+  workflow forms, BO/DW reports, dictionaries, application lifecycle,
+  Java event extensions, transaction diagnostics, or audit/compliance changes.
+  It covers AWS 6.3GA and 7.1GA with explicit version separation, evidence-first
+  verification, safe MCP operations, and rollback-aware troubleshooting.
+---
+
+# AWS BPM Platform Skill
+
+## Purpose
+
+Use this skill to help an agent understand, model, test, diagnose, and document AWS PaaS BPM projects. The bundled references summarize the 6.3GA and 7.1GA knowledge bases. Keep version-specific conclusions separate.
+
+## Version selection
+
+At the start of every task, determine the target platform from the user, runtime endpoint, or application package.
+
+- Use `references/63ga/` for AWS 6.3GA.
+- Use `references/7ga/` for AWS 7.1GA.
+- Use `references/shared/` for cross-version implementation and delivery rules.
+- If the runtime version is unclear, inspect the platform before making a write or modeling decision.
+
+Never reuse 6.3GA paths, command transport, Java signatures, form APIs, event names, or permissions on 7.1GA without a version-specific readback.
+
+## Working procedure
+
+1. Read the relevant reference index and existing topic before creating a new document.
+2. Identify the exact application, process definition, form, BO, DW, or task instance.
+3. Prefer read-only discovery before a write.
+4. For modeling changes, use the smallest supported parameters and preserve omitted content.
+5. For application and tool changes, back up the package or configuration and verify the target scope.
+6. For native page behavior, use the real page flow when a direct API would bypass the behavior under test.
+7. After every write, read back the model, application state, task state, formal comments, BO rows, logs, or tool catalog as appropriate.
+8. Treat timeouts and unknown responses as unknown outcomes. Do not replay automatically.
+9. Record measured evidence, static evidence, and unverified assumptions separately.
+10. Update the relevant topic and the operations index in the same delivery.
+
+## Modeling guidance
+
+### Process and task work
+
+Use process definition IDs, task definition IDs, and task instance IDs explicitly. For completion, write the formal comment with the platform comment API before completing the task. Check the next task, process state, comment count, and business BO after completion.
+
+Use visual node or process events when the behavior should be understandable to a user. Global process events are a last resort because their behavior is difficult to see in the designer.
+
+For total–detail–total workflows, use an explicit parent plan ID, child task or child process association, summary values, and an interrupt-signal or equivalent completion gate. Do not use a post-completion hook as the only mechanism for determining whether all child work has been aggregated.
+
+### Forms and scripts
+
+A form update must preserve existing fields, grids, permissions, scripts, and layout unless the requested change explicitly replaces them. Prefer `scriptPatch` for a narrow change. Verify main form fields, child-table rows, field status, child-table status, event targets, approval record placement, and read-only behavior through a real page when possible.
+
+For 7.1GA, the common script events and targets include form, field, grid, and grid-field scopes. Treat 6.3GA script and PC template behavior as a separate contract.
+
+### BO and data-window reports
+
+Use the platform's BO and DW modeling tools with plan, validate, apply, and readback. A DW source, form, process definition, entity model, and child view have different IDs. Preserve existing columns and filters during updates. Do not accept arbitrary SQL from user input.
+
+For row-level visibility, configure server-side data scope or a supported SQL-format event with a fixed sentinel and a server-side identity check. Hiding a button does not provide authorization.
+
+### Dictionaries and application resources
+
+A basic dictionary is a maintenance data window. A grid dictionary maps one query result row into form fields. Record these as distinct modeling patterns. For application lifecycle work, distinguish package deployment, application reload, and JVM restart.
+
+## Diagnostics and transactions
+
+When a process or thread is stuck, start with the platform-native log and SLA/thread endpoints. Discover the actual log file name first. Use bounded tail windows and bounded thread snapshots.
+
+A request-context clear, statement close, connection return, task failure, or `Future.cancel(true)` does not prove that a `LocalTxManager` transaction ended. The code that begins a transaction owns the matching commit or rollback on the same thread. Use independent-connection readback to verify committed state.
+
+For 7.1GA transaction observation, check the Agent mode, transformed targets, `TX_READY`, activity records, thread ID, transaction age, origin, and cleanup after rollback. Never let a diagnostic agent commit, roll back, or terminate an arbitrary business thread.
+
+For the configurable transaction guard, require a published rule version, a matching Agent mode, zero in-flight guarded requests, and a successful status read before enabling. Keep the default disabled. A warning mode observes failures without changing the native result. Rollback mode commits only after the native response, task completion, connection ownership, and failure marker checks all succeed.
+
+## Security and credential rules
+
+- Never place SID, password, bootstrap secret, or private key material in references, scripts, logs, screenshots, or Git history.
+- Use environment variables, OS keychain, or a user-entered short-lived session.
+- Keep business and administrator sessions separate.
+- Never inject administrator credentials into a business MCP process.
+- Do not allow ordinary accounts to call application lifecycle, tool-definition, transaction, thread, or log administration actions.
+- Do not publish, install, upgrade, or change listeners without an explicit authorized scope.
+
+## Documentation output
+
+Every completed task should state the platform version, environment scope, measured results, unverified limits, changed files, and rollback or cleanup status. Add new troubleshooting cases to the operations index. Link scripts to the actual exported script path when one is included.
+
+## Reference map
+
+- `references/README.md` is the original knowledge-base entry point.
+- `references/63ga/` contains 6.3GA-specific reference topics.
+- `references/7ga/` contains 7.1GA-specific reference topics.
+- `references/shared/` contains cross-version and delivery topics.
