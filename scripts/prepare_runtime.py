@@ -14,7 +14,7 @@ from zipfile import ZipFile
 REPO = 'waywayxia/aws-bpm-platform-mcp'
 TAG = 'v0.1.11'
 ASSET = f'aws-bpm-platform-mcp-7.1ga-macos-{TAG}.zip'
-SHA256 = 'f2371c84f1b599386c00b55d27d98b560af775b38df7c9c67ec2d67ec39bc659'
+SHA256 = 'e5d1192fc2fe2183c6415eee5b703f23072fdb7e9f7b82ffb50dfbd044cf5db0'
 NAME = 'aws-bpm-platform-mcp'
 DEFAULT = Path.home()/'.local/share/aws-bpm-platform'/TAG/NAME
 
