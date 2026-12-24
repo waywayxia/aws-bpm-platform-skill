@@ -12,9 +12,9 @@ import tempfile
 from zipfile import ZipFile
 
 REPO = 'waywayxia/aws-bpm-platform-mcp'
-TAG = 'v0.1.5'
+TAG = 'v0.1.6'
 ASSET = f'aws-bpm-platform-mcp-7.1ga-macos-{TAG}.zip'
-SHA256 = '7f1a55a140b3a28a7dac1b5490710bb711d2772be119744dfde869be2cd8cbfb'
+SHA256 = '9e4d2f60ad60217ddcd7328937715e0688c576747d9cef8d2a91fa54ddc63c08'
 NAME = 'aws-bpm-platform-mcp'
 DEFAULT = Path.home()/'.local/share/aws-bpm-platform'/TAG/NAME
 

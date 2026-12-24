@@ -8,7 +8,7 @@
 python3 scripts/check_environment.py --version 7ga --runtime /path/to/aws-bpm-platform-mcp
 ```
 
-- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.5)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
+- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.6)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
 - `CHECK_UV`、`SYNC_PYTHON` 时在目标环境准备 uv 和 Python 3.11+，进入运行包 `python` 目录执行 `uv sync --locked`。依赖安装需要正常的包源或本地缓存。
 - `RUN_DOCTOR` 时从运行包根目录执行 `python/.venv/bin/python -E -s python/examples/doctor_7.py`。`FILES_ONLY` 仅表明安装介质和实例目录匹配。核对实例及授权后，追加 `--live`，使用已登记的本实例钥匙串核对管理员环境、发布清单和只读 stdio。`READY` 仅确认独立进程，仍须核对宿主连接的 `tools/list`。
 - `INSTALL_AVAILABLE` 时使用运行包内的首次安装向导。`CHECK_KEYCHAIN` 由用户在本人终端登记，不能借用其他实例凭据。`CHECK_RELEASE_HISTORY` 先核对历史记录，确认首次发布后才可继续初始化。`UPGRADE_AVAILABLE` 在用户已授权的升级范围内按下文执行。`CHECK_UPGRADE_SNAPSHOT` 或其他 `CHECK_*` 先核实原因，禁止重复提交或全量覆盖。
@@ -22,7 +22,7 @@ python3 scripts/prepare_runtime.py
 python3 scripts/check_environment.py --version 7ga
 ```
 
-按固定标签 v0.1.5 下载一体包，核对内置 SHA-256、目录和 50 项清单，保存在 `~/.local/share/aws-bpm-platform/v0.1.5/aws-bpm-platform-mcp`，然后执行 `uv sync --locked`。如果已有发行 ZIP，传 `--archive <文件>` 可跳过 GitHub 下载。`--dest` 指定独立目录，之后检查命令须配套 `--runtime`。`LOCAL_CHANGES` 时保留原目录，改用另一个空目录。摘要不符时停止，不更新预期值迁就未知介质。运行包准备完成不表示已登录、已部署或已添加宿主配置。
+按固定标签 v0.1.6 下载一体包，核对内置 SHA-256、目录和 50 项清单，保存在 `~/.local/share/aws-bpm-platform/v0.1.6/aws-bpm-platform-mcp`，然后执行 `uv sync --locked`。如果已有发行 ZIP，传 `--archive <文件>` 可跳过 GitHub 下载。`--dest` 指定独立目录，之后检查命令须配套 `--runtime`。`LOCAL_CHANGES` 时保留原目录，改用另一个空目录。摘要不符时停止，不更新预期值迁就未知介质。运行包准备完成不表示已登录、已部署或已添加宿主配置。
 
 ## 选择实例身份
 
@@ -32,23 +32,25 @@ python3 scripts/check_environment.py --version 7ga
 
 ## 按本人待办选择连接
 
-7.1GA macOS 本机运行包 v0.1.5 支持 `7平台双人登记.command`。单人入口 `7平台业务账号.command` 可补充更多普通账号。账号口令只由用户在本人终端登记。用 `doctor_7.py` 取得实例标识，在 `~/.local/share/aws-bpm-platform/roles-7.json` 按运行包的 `config/roles-7.example.json` 配置业务角色、预期 UID 和别名。流程定义及节点 ID 来自实际 `describe_process`。文件仅本人可读写，不保存口令、SID 或其他认证数据。模型版本变更时重新核对。
+7.1GA macOS 本机运行包 v0.1.6 支持 `7平台双人登记.command`。单人入口 `7平台业务账号.command` 可补充更多普通账号。账号口令只由用户在本人终端登记。用 `doctor_7.py` 取得实例标识，在 `~/.local/share/aws-bpm-platform/roles-7.json` 按运行包的 `config/roles-7.example.json` 配置业务角色、预期 UID 和别名。流程定义及节点 ID 来自实际 `describe_process`。文件仅本人可读写，不保存口令、SID 或其他认证数据。模型版本变更时重新核对。
 
 在运行目录执行 `python/.venv/bin/python -E -s python/examples/route_7.py --flow <业务名>`，另选 `--inventory` 检查登记项、`--start` 检查发起身份，或 `--instance <流程实例ID>` 对照本人待办和活动任务。路由程序只读，不办理。`MATCHED` 返回连接名和任务 ID，使用该身份再次核对 UID、待办与节点后按授权操作。每次流转后重新匹配。`ENDED` 要另查是否正常办结及正式意见。遇到 `MULTIPLE_TASKS` 列出并行候选，不能选第一位代表所有人。`CLAIM_REVIEW` 另核对认领；`ENROLL_REQUIRED` 提示缺少的登记项。用户不符、版本不符、等待、空待办或状态变化均暂停写入，不能回退到管理身份。
 
 ## 新建独立业务应用
 
-MCP v0.1.5 的 macOS 一体包提供 `python/examples/delivery_7.py` 和 `docs/delivery-7.md`，使用平台 7.1GA 应用 1.0.4，无需增加 Java MCP 工具。先看当前实例和已有应用。`inspect --app <应用ID>` 只核对模型数量，`groups --category 用户` 查询开发小组与安全组，组名必须唯一。清单不等于授权。只对获授权的新建测试应用操作，不接管或覆盖存量应用。
+MCP v0.1.6 的 macOS 一体包提供 `python/examples/delivery_7.py` 和 `docs/delivery-7.md`，使用平台 7.1GA 应用 1.0.4，无需增加 Java MCP 工具。先看当前实例和已有应用。`inspect --app <应用ID>` 只核对模型数量，`groups --category 用户` 查询开发小组与安全组，组名必须唯一。清单不等于授权。只对获授权的新建测试应用操作，不接管或覆盖存量应用。
 
 从运行包根目录用 `python/.venv/bin/python -E -s python/examples/delivery_7.py` 加动作。`init` 生成独立 Gradle 工程、事件源码、`delivery.json` 和 `verify.py`。调整清单后依次运行 `create`、`models`、`build`、`deploy`、`grant`、`exercise` 和 `verify`。所有平台写入动作须指定 `--app` 和 `--apply`，按本次授权核对安全组和身份。`grant` 对组内成员生效。`build` 依赖目标实例 SDK、JDK 17 与本机 Gradle。不能执行未经审查的 Gradle 工程。
 
 用 `templates` 离线列举模板。单表默认 `simple`。有多条费用、采购项目或合同明细时，用 `init --template master-detail --name <业务名>` 生成主子表和两个节点上的金额校验。按运行包 `docs/delivery-7.md` 配置 `acceptance.lines` 的 `ITEM_NAME` 和 `COST`，自动验收 1 至 20 行，正数金额合计须与 `amount` 一致。申报先保存主表，再在空网格验证临时行增改删、旧版本拒绝和正式行回读。复核核对主子表只读。办结后只验证节点记录的明细行数与合计、回执、意见和台账。总分总等待仍用中断信号。
 
+采购金额分级审批用 `init --template amount-tiers --name 采购分级审批 --limits 5000 50000`。两个可选门槛为递增的正整数元。申报保存主表和明细，再由排他网关按主表 `AMOUNT` 判断。不超过下限走部门审批，超过上限依次走部门、财务、总经理，唯一默认线走部门和财务。`exercise --apply` 默认真实发起四张边界单，核对两个临界值及各自加一分钱的路径。`verify` 按两位办理人的历史任务顺序和任务 ID 核对意见、四行台账及合计。同一 `reviewer` 依次测试所有审批节点，不能据此断言三岗位权限隔离通过。使用 v0.1.6 一体包，旧包先用 `templates` 确认支持该模板。
+
 `MODEL_DRIFT` 时停止部署与办理，保留原基线。只有流程摘要差异时可用 `verify-record` 只读核对已办结单据。`RECORD_ONLY` 必须同时报告模型状态，不能当作严格验收通过。
 
 业务键会跨应用冲突，保留自动生成的应用短标识或提供唯一单号。`INSTANCE_CREATE_FAILED` 先查 `AWS_WFC_PROCESS_UN1`、原单和待办，结果未明时禁止换号重发。
 
-先回读模型实际 ID、BO 全名、局部事件挂载和同组视图。整组建完后再定摘要基线。`exercise` 办理一张双节点测试单，`verify` 只读核对，遇 `pending` 先 `audit`，不要清空记录后重新提交。复杂项目需单独设计业务事件和断言。总分总等待时，若引擎活动数非零但可见任务与各身份待办为空，稳定复查后为 `WAITING`；需要诊断权限才能进一步确认订阅类型，不自动提交或发信号。
+先回读模型实际 ID、BO 全名、局部事件挂载和同组视图。整组建完后再定摘要基线。`exercise` 按清单办理测试单，`verify` 只读核对，遇 `pending` 先 `audit`，不要清空记录后重新提交。复杂项目需单独设计业务事件和断言。总分总等待时，若引擎活动数非零但可见任务与各身份待办为空，稳定复查后为 `WAITING`；需要诊断权限才能进一步确认订阅类型，不自动提交或发信号。
 
 ## 先判断可用层级
 
