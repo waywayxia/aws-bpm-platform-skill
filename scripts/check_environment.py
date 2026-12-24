@@ -20,7 +20,7 @@ def check(path, version):
     if version == '63ga':
         return 'USE_63_GUIDE'
     if not all((path/name).is_file() for name in ('python/examples/doctor_7.py','python/uv.lock','python/examples/instance_7.py',
-            'python/examples/check_instance_7.py','7平台业务账号.command',
+            'python/examples/check_instance_7.py','7平台业务账号.command','7平台双人登记.command','python/examples/route_7.py','config/roles-7.example.json',
             'python/examples/upgrade_7.py','7平台首次安装.command','dist/aws7/1.0.4/'+APP)):
         return 'GET_71_KIT'
     if not os.access(path/'python/.venv/bin/python',os.X_OK):

@@ -8,7 +8,7 @@
 python3 scripts/check_environment.py --version 7ga --runtime /path/to/aws-bpm-platform-mcp
 ```
 
-- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.2)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
+- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.3)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
 - `CHECK_UV`、`SYNC_PYTHON` 时在目标环境准备 uv 和 Python 3.11+，进入运行包 `python` 目录执行 `uv sync --locked`。依赖安装需要正常的包源或本地缓存。
 - `RUN_DOCTOR` 时从运行包根目录执行 `python/.venv/bin/python -E -s python/examples/doctor_7.py`。`FILES_ONLY` 仅表明安装介质和实例目录匹配。核对实例及授权后，追加 `--live`，使用已登记的本实例钥匙串核对管理员环境、发布清单和只读 stdio。`READY` 仅确认独立进程，仍须核对宿主连接的 `tools/list`。
 - `INSTALL_AVAILABLE` 时使用运行包内的首次安装向导。`CHECK_KEYCHAIN` 由用户在本人终端登记，不能借用其他实例凭据。`CHECK_RELEASE_HISTORY` 先核对历史记录，确认首次发布后才可继续初始化。`UPGRADE_AVAILABLE` 在用户已授权的升级范围内按下文执行。`CHECK_UPGRADE_SNAPSHOT` 或其他 `CHECK_*` 先核实原因，禁止重复提交或全量覆盖。
@@ -22,13 +22,19 @@ python3 scripts/prepare_runtime.py
 python3 scripts/check_environment.py --version 7ga
 ```
 
-按固定标签 v0.1.2 下载一体包，核对内置 SHA-256、目录和 50 项清单，保存在 `~/.local/share/aws-bpm-platform/v0.1.2/aws-bpm-platform-mcp`，然后执行 `uv sync --locked`。如果已有发行 ZIP，传 `--archive <文件>` 可跳过 GitHub 下载。`--dest` 指定独立目录，之后检查命令须配套 `--runtime`。`LOCAL_CHANGES` 时保留原目录，改用另一个空目录。摘要不符时停止，不更新预期值迁就未知介质。运行包准备完成不表示已登录、已部署或已添加宿主配置。
+按固定标签 v0.1.3 下载一体包，核对内置 SHA-256、目录和 50 项清单，保存在 `~/.local/share/aws-bpm-platform/v0.1.3/aws-bpm-platform-mcp`，然后执行 `uv sync --locked`。如果已有发行 ZIP，传 `--archive <文件>` 可跳过 GitHub 下载。`--dest` 指定独立目录，之后检查命令须配套 `--runtime`。`LOCAL_CHANGES` 时保留原目录，改用另一个空目录。摘要不符时停止，不更新预期值迁就未知介质。运行包准备完成不表示已登录、已部署或已添加宿主配置。
 
 ## 选择实例身份
 
 进入运行包目录，读 `docs/channels-7.md` 以及 `config/stdio.example.toml`。先运行 `python/.venv/bin/python -E -s python/examples/check_instance_7.py --modeling` 只读检查。正式建模使用独立 `instance_7.py --modeling` 进程，复用该实例已登记的管理身份。14 项建模工具不含应用管理、组织、任务办理或授权，执行写入前核对目标与业务范围。
 
 普通账号由用户在 `7平台业务账号.command` 中本人交互登记。检查使用 `check_instance_7.py --business <别名>`，正式连接使用 `instance_7.py --business <别名>`。多个办理人各用单独的宿主连接和进程，先查本人待办再操作，不在任务参数中切换用户。缺少登记时不得猜口令、借用管理员或覆盖平台引导。当前机器上能启动通道与当前宿主已经配置工具是两项不同检查。
+
+## 按本人待办选择连接
+
+7.1GA macOS 本机运行包 v0.1.3 支持 `7平台双人登记.command`。单人入口 `7平台业务账号.command` 可补充更多普通账号。账号口令只由用户在本人终端登记。用 `doctor_7.py` 取得实例标识，在 `~/.local/share/aws-bpm-platform/roles-7.json` 按运行包的 `config/roles-7.example.json` 配置业务角色、预期 UID 和别名。流程定义及节点 ID 来自实际 `describe_process`。文件仅本人可读写，不保存口令、SID 或其他认证数据。模型版本变更时重新核对。
+
+在运行目录执行 `python/.venv/bin/python -E -s python/examples/route_7.py --flow <业务名>`，另选 `--inventory` 检查登记项、`--start` 检查发起身份，或 `--instance <流程实例ID>` 对照本人待办和活动任务。路由程序只读，不办理。`MATCHED` 返回连接名和任务 ID，使用该身份再次核对 UID、待办与节点后按授权操作。每次流转后重新匹配。`ENDED` 要另查是否正常办结及正式意见。遇到 `MULTIPLE_TASKS` 列出并行候选，不能选第一位代表所有人。`CLAIM_REVIEW` 另核对认领；`ENROLL_REQUIRED` 提示缺少的登记项。用户不符、版本不符、等待、空待办或状态变化均暂停写入，不能回退到管理身份。
 
 ## 先判断可用层级
 
