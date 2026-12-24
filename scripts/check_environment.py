@@ -23,7 +23,7 @@ def check(path, version):
             'python/examples/check_instance_7.py','7平台业务账号.command','7平台双人登记.command','python/examples/route_7.py','config/roles-7.example.json',
             'python/examples/upgrade_7.py','7平台首次安装.command','dist/aws7/1.0.4/'+APP)):
         return 'GET_71_KIT'
-    if 'amount-tiers' not in (path/'python/examples/delivery_7.py').read_text(encoding='utf8'):
+    if 'dynamic-purchase' not in (path/'python/examples/delivery_7.py').read_text(encoding='utf8'):
         return 'GET_71_KIT'
     if not os.access(path/'python/.venv/bin/python',os.X_OK):
         return 'SYNC_PYTHON' if shutil.which('uv') else 'CHECK_UV'
