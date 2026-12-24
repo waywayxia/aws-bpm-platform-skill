@@ -1,7 +1,7 @@
 ---
 name: aws-bpm-platform
 metadata:
-  version: "0.3.9"
+  version: "0.3.10"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
