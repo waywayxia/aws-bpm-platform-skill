@@ -1,7 +1,7 @@
 ---
 name: aws-bpm-platform
 metadata:
-  version: "0.3.10"
+  version: "0.3.11"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
@@ -24,6 +24,8 @@ description: >-
 - 未连接时交付设计和待验证步骤。连接时先查状态、工具名、参数 Schema、作用域，再按任务选用对应只读、业务、建模或应用管理连接。
 - Java 应用提供服务端实现。不要从参考文档中拷贝历史应用 ID、账号、会话、主机或测试单号。脚本或运行包缺失时先说明依赖，不能凭 Skill 中的示例断言已部署。
 - 原项目有 `AGENTS.md` 时遵循项目约定。只更新用户授权维护的源文档；不要写入安装后的 Skill 副本。
+
+- 7.1GA 归集任务状态查询使用单独绑定预算应用的 `budget_rollup_status`，按[运行指引](references/runtime.md#新建独立业务应用)核查，不自动补偿。
 
 ## Purpose
 
