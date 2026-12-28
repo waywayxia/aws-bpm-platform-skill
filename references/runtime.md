@@ -10,14 +10,14 @@ python3 scripts/check_environment.py --version 7ga --runtime /path/to/aws-bpm-pl
 
 7.1GA 的顶层 status 给出核心环境的下一步。core 核对基础文件，channels 分别列出建模、普通办理、应用管理和诊断入口，optional 分别列出安装向导、账号登记、待办路由、旧版升级和交付示例。各组 PRESENT 仅表示文件齐全。MISSING 时按 missing 的相对路径核对所需文件。缺少示例不影响核心检查，无需因此重装平台。connected 保持 unverified，真实可用范围按当前身份读取 tools/list 核对。完整发行包仍按固定摘要校验，勿修改安装目录内的受管文件。
 
-- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套私有发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.18)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
+- `GET_RUNTIME`、`GET_71_KIT` 时，确认是否选对目录。7.1GA 使用[配套公开发行页](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.18)中的 macOS 一体包，GitHub 自动生成的源码压缩包没有安装介质。`CHECK_VERSIONS` 先比对两仓契约，不能据此自动降级。`--version 63ga` 只核对 6.3GA 清单，走原 6.3 文档，禁止启动 7 版安装或升级命令。
 - `CHECK_UV`、`SYNC_PYTHON` 时在目标环境准备 uv 和 Python 3.11+，进入运行包 `python` 目录执行 `uv sync --locked`。依赖安装需要正常的包源或本地缓存。
 - `RUN_DOCTOR` 时从运行包根目录执行 `python/.venv/bin/python -E -s python/examples/doctor_7.py`。`FILES_ONLY` 仅表明安装介质和实例目录匹配。核对实例及授权后，追加 `--live`，使用已登记的本实例钥匙串核对管理员环境、发布清单和只读 stdio。`READY` 仅确认独立进程，仍须核对宿主连接的 `tools/list`。
 - `INSTALL_AVAILABLE` 时使用运行包内的首次安装向导。`CHECK_KEYCHAIN` 由用户在本人终端登记，不能借用其他实例凭据。`CHECK_RELEASE_HISTORY` 先核对历史记录，确认首次发布后才可继续初始化。`UPGRADE_AVAILABLE` 在用户已授权的升级范围内按下文执行。`CHECK_UPGRADE_SNAPSHOT` 或其他 `CHECK_*` 先核实原因，禁止重复提交或全量覆盖。
 
 ## 自动准备运行包
 
-只有在用户要求准备或使用本机 7.1GA 运行环境且缺包时，才执行[准备脚本](../scripts/prepare_runtime.py)。需要 Python 3.11+、uv 和拥有私有 MCP 仓库读取权限的 gh 登录。仅支持 macOS。使用现有安装先比对版本，不改写开发仓库和自定义配置。
+只有在用户要求准备或使用本机 7.1GA 运行环境且缺包时，才执行[准备脚本](../scripts/prepare_runtime.py)。需要 Python 3.11+ 和 uv。默认下载使用已登录的 gh，浏览器匿名下载后可传 --archive 指定本地 ZIP。仅支持 macOS。使用现有安装先比对版本，不改写开发仓库和自定义配置。
 
 ```sh
 python3 scripts/prepare_runtime.py

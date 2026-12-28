@@ -6,9 +6,9 @@
 
 ## 安装
 
-从[私有发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.18)下载 `aws-bpm-platform-skill-v0.3.18.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.18](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.18) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
+从[公开发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.18)下载 `aws-bpm-platform-skill-v0.3.18.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.18](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.18) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
 
-使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。使用 Git 稀疏检出的安装器若选择 `--path .`，可能只得到根文件。推荐用以下完整检出方式，在仓库外执行。若目标存在，先比较本地改动，避免覆盖自定义内容。
+将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。使用 Git 稀疏检出的安装器若选择 `--path .`，可能只得到根文件。推荐用以下完整检出方式，在仓库外执行。若目标存在，先比较本地改动，避免覆盖自定义内容。
 
 ```bash
 set -e
@@ -27,7 +27,7 @@ python3 "$dest/scripts/validate.py"
 
 ## 版本检查与回退
 
-在独立检出的仓库或已解压的发行包根目录运行 [update_skill.py](scripts/update_skill.py)。旧版没有此脚本时也可直接从新版目录执行。支持 macOS 和 Linux，需要 Python 3.11+，在线检查使用已登录且有本仓库读取权限的 gh。默认定位 CODEX_HOME 下的 skills/aws-bpm-platform，未设置时使用 ~/.codex。可用 --home 指向独立演练目录。
+在独立检出的仓库或已解压的发行包根目录运行 [update_skill.py](scripts/update_skill.py)。旧版没有此脚本时也可直接从新版目录执行。支持 macOS 和 Linux，需要 Python 3.11+，在线检查使用已登录的 gh。默认定位 CODEX_HOME 下的 skills/aws-bpm-platform，未设置时使用 ~/.codex。可用 --home 指向独立演练目录。
 
 先执行只读检查，获取 installed 和 latest。脚本逐文件比对安装版本对应的 GitHub 标签，兼容只有标签的旧版。
 
@@ -47,7 +47,13 @@ LOCAL_CHANGES 表示检测到新增、修改或缺失的文件，先保留并核
 
 ## 一键准备本机 7.1GA 运行包
 
-在 Skill 根目录运行 `python3 scripts/prepare_runtime.py`。程序使用当前 gh 的私有仓库权限获取固定版本，校验后创建独立 Python 环境。运行包 v0.1.18 兼容已有 Java 1.0.4。后续见[分身份连接](references/runtime.md#选择实例身份)。此步骤不改宿主全局配置，不自动登录平台。
+浏览器无需登录即可下载 [macOS 运行包](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/download/v0.1.18/aws-bpm-platform-mcp-7.1ga-macos-v0.1.18.zip)。将文件放在下载目录，在 Skill 根目录用 Python 3.11+ 和 uv 执行以下命令，无需 gh。
+
+    python3 scripts/prepare_runtime.py --archive "$HOME/Downloads/aws-bpm-platform-mcp-7.1ga-macos-v0.1.18.zip"
+
+也可使用下方的 gh 方式。
+
+在 Skill 根目录运行 `python3 scripts/prepare_runtime.py`。程序通过已登录的 gh 获取固定版本，校验后创建独立 Python 环境。运行包 v0.1.18 兼容已有 Java 1.0.4。后续见[分身份连接](references/runtime.md#选择实例身份)。此步骤不改宿主全局配置，不自动登录平台。
 
 ## 连接 Java 和 MCP
 
@@ -65,6 +71,6 @@ python3 scripts/validate.py
 python3 scripts/check_tools.py --version 63ga --task model-read < tools-list.json
 ```
 
-预检只比较名称、必填参数和只读等声明，不连接平台，不测试权限，不执行写操作。参考清单包含 6.3GA 的 34 项和 7.1GA 构建 4 的 50 项已验证定义（构建 3 已发布 44 项），实际会话可能只暴露其中一部分。仅在私有范围维护，公开前需另行审核内部案例和历史提交。
+预检只比较名称、必填参数和只读等声明，不连接平台，不测试权限，不执行写操作。参考清单包含 6.3GA 的 34 项和 7.1GA 构建 4 的 50 项已验证定义（构建 3 已发布 44 项），实际会话可能只暴露其中一部分。
 
 [按任务检查工具声明](references/runtime.md#按任务检查工具声明)覆盖两版平台的全部工具。使用 all 检查完整发布清单，角色通道按实际任务检查。离线回归执行 python3 -m unittest discover -s scripts。
