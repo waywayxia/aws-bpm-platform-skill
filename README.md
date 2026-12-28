@@ -6,14 +6,14 @@
 
 ## 安装
 
-从[私有发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.17)下载 `aws-bpm-platform-skill-v0.3.17.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.18](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.18) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
+从[私有发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.18)下载 `aws-bpm-platform-skill-v0.3.18.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.18](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.18) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
 
 使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。使用 Git 稀疏检出的安装器若选择 `--path .`，可能只得到根文件。推荐用以下完整检出方式，在仓库外执行。若目标存在，先比较本地改动，避免覆盖自定义内容。
 
 ```bash
 set -e
 stage=$(mktemp -d)
-git clone --depth 1 --branch v0.3.17 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
+git clone --depth 1 --branch v0.3.18 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
 cd "$stage/repo"
 python3 scripts/validate.py
 dest="${CODEX_HOME:-$HOME/.codex}/skills/aws-bpm-platform"
@@ -24,6 +24,26 @@ python3 "$dest/scripts/validate.py"
 ```
 
 安装后应能看到 `references/INDEX.md`、两套 `tools.json` 和 `schemas.json` 和 `scripts/check_tools.py`。已有安装时请保留本地修改，避免直接覆盖。平台地址和会话由本机运行环境维护。
+
+## 版本检查与回退
+
+在独立检出的仓库或已解压的发行包根目录运行 [update_skill.py](scripts/update_skill.py)。旧版没有此脚本时也可直接从新版目录执行。支持 macOS 和 Linux，需要 Python 3.11+，在线检查使用已登录且有本仓库读取权限的 gh。默认定位 CODEX_HOME 下的 skills/aws-bpm-platform，未设置时使用 ~/.codex。可用 --home 指向独立演练目录。
+
+先执行只读检查，获取 installed 和 latest。脚本逐文件比对安装版本对应的 GitHub 标签，兼容只有标签的旧版。
+
+    python3 scripts/update_skill.py
+
+UPDATE_AVAILABLE 时，用返回的完整版本号执行更新。以下命令仅适用于 latest 为 v0.3.18 时。
+
+    python3 scripts/update_skill.py --apply v0.3.18
+
+LOCAL_CHANGES 表示检测到新增、修改或缺失的文件，先保留并核对本地定制。脚本忽略 .DS_Store 和 Python 缓存，不跟随符号链接。RELEASE_CHANGED 时重新检查版本。更新只替换 Skill，不更改平台应用、运行包或宿主配置。
+
+脚本将旧目录移到同一主目录的 backups/aws-bpm-platform 下，返回 backup 编号。更新后执行安装目录中的 scripts/validate.py 和 scripts/check_environment.py --version 7ga。FILES_VERIFIED 表示文件核对通过。host 仍为 unverified 时，在新会话核对实际加载的 SKILL.md 版本及所选运行包。使用 6.3GA 时将版本参数改为 63ga。
+
+需要回退时，在独立目录中执行以下命令，将 BACKUP_ID 替换成实际编号。回退离线完成，先核对当前文件和备份，再给当前版本另存备份。回退后保留新的编号以便恢复。
+
+    python3 scripts/update_skill.py --rollback BACKUP_ID
 
 ## 一键准备本机 7.1GA 运行包
 
