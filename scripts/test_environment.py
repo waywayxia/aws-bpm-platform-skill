@@ -21,6 +21,14 @@ class EnvironmentTests(TestCase):
             file.parent.mkdir(parents=True, exist_ok=True)
             file.touch(mode=0o700)
 
+    def test_schema_version(self):
+        self.assertEqual(env.report(self.root, "7ga")["schemas"], "UNVERIFIED")
+        file = self.root / "contracts/aws7-schemas.json"
+        file.write_text("{}")
+        self.assertEqual(env.check(self.root, "7ga"), "CHECK_VERSIONS")
+        file.write_bytes((env.ROOT / "references/7ga/schemas.json").read_bytes())
+        self.assertEqual(env.report(self.root, "7ga")["schemas"], "MATCH")
+
     def test_core_alone(self):
         result = env.report(self.root, "7ga")
         self.assertEqual(result["status"], "RUN_DOCTOR")

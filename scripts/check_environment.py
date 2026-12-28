@@ -108,6 +108,16 @@ def report(path, version):
             (ROOT / "references" / version / "tools.json").read_text(encoding="utf8")
         ):
             return dict(result, status="CHECK_VERSIONS")
+        schema = path / "contracts" / f"{edition}-schemas.json"
+        expected = ROOT / "references" / version / "schemas.json"
+        if not schema.is_file():
+            result["schemas"] = "UNVERIFIED"
+        elif json.dumps(json.loads(schema.read_text(encoding="utf8")), sort_keys=True) != json.dumps(
+            json.loads(expected.read_text(encoding="utf8")), sort_keys=True
+        ):
+            return dict(result, status="CHECK_VERSIONS", schemas="MISMATCH")
+        else:
+            result["schemas"] = "MATCH"
     except (OSError, ValueError):
         return dict(result, status="CHECK_VERSIONS")
     if version == "63ga":

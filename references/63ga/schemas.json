@@ -1,0 +1,3550 @@
+{
+  "app_create": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        },
+        "description": {
+          "description": "应用简介，默认空",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "name": {
+          "description": "应用名称",
+          "type": "string"
+        },
+        "version": {
+          "description": "主版本.次版本.构建号，默认1.0.1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId",
+        "name"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "app_distribute": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "app_get": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "app_install": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "上传工具返回的待安装包SHA-256",
+          "type": "string"
+        },
+        "startAfter": {
+          "description": "安装成功后启动，默认true",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "appId",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "app_restart": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "app_upgrade": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "上传工具返回的待升级包SHA-256",
+          "type": "string"
+        },
+        "startAfter": {
+          "description": "升级成功后启动，默认true",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "appId",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "app_upload_package": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "小写com.awspaas.user.apps.*用户应用ID；不接受多个应用或路径",
+          "type": "string"
+        },
+        "contentBase64": {
+          "description": ".app文件原始字节的标准Base64，由本地脚本读取生成",
+          "maxLength": 955736,
+          "type": "string"
+        },
+        "mode": {
+          "description": "INSTALL(默认)或UPGRADE",
+          "enum": [
+            "INSTALL",
+            "UPGRADE"
+          ],
+          "type": "string"
+        },
+        "sha256": {
+          "description": "可选，上传前期待的SHA-256摘要",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId",
+        "contentBase64"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "description": "应用ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appId"
+      ],
+      "type": "object"
+    }
+  },
+  "check_start_permission": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "processDefId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "processDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "canStart": {
+          "type": "boolean"
+        },
+        "definitionPermission": {
+          "type": "boolean"
+        },
+        "processDefId": {
+          "type": "string"
+        },
+        "runningProcessDefId": {
+          "type": "string"
+        },
+        "uid": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "versionNo": {
+          "type": "integer"
+        },
+        "versionStatus": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "canStart"
+      ],
+      "type": "object"
+    }
+  },
+  "claim_task": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "enum": [
+            "receive",
+            "claim",
+            "unclaim"
+          ],
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "taskInstanceId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "nodeTaskCount": {
+          "type": "integer"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "processInstanceId": {
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "verified",
+        "operation",
+        "taskInstanceId",
+        "processInstanceId",
+        "nodeTaskCount"
+      ],
+      "type": "object"
+    }
+  },
+  "collaborate_task": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "description": "原因或意见。平台收回沟通、删除办理人时可能不展示自定义说明。",
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "transfer",
+            "addSign",
+            "finishSign",
+            "takeBackSign",
+            "addParticipant",
+            "removeParticipant"
+          ],
+          "type": "string"
+        },
+        "target": {
+          "description": "转办、加签、增减并签人员时必填一个目标 UID。完成或收回加签时省略。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "taskInstanceId",
+        "comment"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "nodeTaskCount": {
+          "type": "integer"
+        },
+        "operation": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "processInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "verified",
+        "processInstanceId",
+        "operation",
+        "nodeTaskCount"
+      ],
+      "type": "object"
+    }
+  },
+  "complete_task": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "description": "审批留言，随任务办理进入审批记录。",
+          "type": "string"
+        },
+        "outcome": {
+          "description": "当前节点审核菜单名。常规提交可省略，退回或终止须显式传菜单名和非空 comment。",
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "description": "task.list.mine 或 instance.start 返回的任务 ID。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "taskInstanceId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "outcome": {
+          "type": "string"
+        },
+        "processInstanceId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "properties": {
+              "activityDefinitionId": {
+                "type": "string"
+              },
+              "beginTime": {
+                "type": "string"
+              },
+              "state": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "string"
+              },
+              "taskInstanceId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "taskInstanceId"
+      ],
+      "type": "object"
+    }
+  },
+  "create_process_draft": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedMaxVersionNo": {
+          "type": "integer"
+        },
+        "processDefId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "processDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "type": "string"
+        },
+        "draftIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "draftProcessDefId": {
+          "type": "string"
+        },
+        "maxVersionNo": {
+          "type": "integer"
+        },
+        "processGroupId": {
+          "type": "string"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "runningProcessDefId": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "properties": {
+              "processDefId": {
+                "type": "string"
+              },
+              "versionNo": {
+                "type": "integer"
+              },
+              "versionStatus": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "appId",
+        "versionId",
+        "processGroupId",
+        "runningProcessDefId",
+        "maxVersionNo",
+        "draftIds",
+        "versions",
+        "draftProcessDefId",
+        "verified",
+        "published"
+      ],
+      "type": "object"
+    }
+  },
+  "describe_form": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "formDefId": {
+          "description": "表单定义 ID。与流程定义 ID 至少传一项，流程绑定多表单时必填。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "processDefId": {
+          "description": "具体流程定义 ID。提供时只对比该版本实际绑定本表单的人工节点。",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "type": "string"
+        },
+        "boChecksums": {
+          "type": "object"
+        },
+        "categoryName": {
+          "type": "string"
+        },
+        "checksum": {
+          "type": "string"
+        },
+        "clientType": {
+          "type": "string"
+        },
+        "formDefId": {
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "layout": {
+          "description": "按模板顺序列出主表字段、子表和审批区，行列从 1 起，按各自 table 编号定位",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "process": {
+          "properties": {
+            "fieldDifferences": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "nodes": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "processDefId": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "rules": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "scripts": {
+          "properties": {
+            "clearRules": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "managed": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "other": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "tables": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "templateChecksum": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "formDefId",
+        "title",
+        "appId",
+        "clientType",
+        "checksum",
+        "templateChecksum",
+        "boChecksums",
+        "layout",
+        "tables",
+        "rules",
+        "scripts",
+        "issues"
+      ],
+      "type": "object"
+    }
+  },
+  "describe_process": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "maxPaths": {
+          "description": "正向路径展开上限，默认 32。截断后仍返回节点与连线。",
+          "maximum": 128,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "processDefId": {
+          "description": "具体流程定义 ID，不是流程组或实例 ID",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "processDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "type": "string"
+        },
+        "checksum": {
+          "type": "string"
+        },
+        "flows": {
+          "description": "按 from 和 to 关联节点，order 为同网关出线的优先次序",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "formCatalog": {
+          "description": "表单与主子表、BO 字段标题对照，仅含设计元数据",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "nodes": {
+          "description": "任务、网关与信号等待，含路由、表单权限、审核菜单和事件",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pathAnalysis": {
+          "properties": {
+            "complete": {
+              "type": "boolean"
+            },
+            "maxPaths": {
+              "type": "integer"
+            },
+            "paths": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "scope",
+            "complete",
+            "truncated",
+            "maxPaths",
+            "paths"
+          ],
+          "type": "object"
+        },
+        "processDefId": {
+          "type": "string"
+        },
+        "processEvents": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "processGroupId": {
+          "type": "string"
+        },
+        "processName": {
+          "type": "string"
+        },
+        "runningProcessDefId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "versionNo": {
+          "type": "integer"
+        },
+        "versionStatus": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "processDefId",
+        "processName",
+        "appId",
+        "versionId",
+        "versionNo",
+        "versionStatus",
+        "processGroupId",
+        "runningProcessDefId",
+        "checksum",
+        "processEvents",
+        "nodes",
+        "flows",
+        "issues",
+        "pathAnalysis",
+        "formCatalog"
+      ],
+      "type": "object"
+    }
+  },
+  "form_attachment_sample": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "uploadSample": {
+          "description": "默认 false 仅核验，true 仅在附件填报节点生成固定 sdk-note.txt。",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "taskInstanceId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "files": {
+          "items": {
+            "properties": {
+              "bytes": {
+                "type": "integer"
+              },
+              "field": {
+                "type": "string"
+              },
+              "metadataBytes": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "lineCount": {
+          "type": "integer"
+        },
+        "uploaded": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uploaded",
+        "lineCount",
+        "files"
+      ],
+      "type": "object"
+    }
+  },
+  "form_configure_grid_dictionary": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "hidden": {
+                "description": "隐藏网格列，默认 false。",
+                "type": "boolean"
+              },
+              "searchable": {
+                "description": "显示列默认可模糊搜索，隐藏列默认不可搜索。",
+                "type": "boolean"
+              },
+              "source": {
+                "description": "源 BO 字段，单选仅 TEXT，多选另支持 NUMBER。",
+                "type": "string"
+              },
+              "target": {
+                "description": "单选填主表，至少一列回填 fieldName。多选填子表同类型字段，必须映射 uniqueField。省略时只显示。",
+                "type": "string"
+              },
+              "title": {
+                "description": "显示列名，默认用源字段标题。",
+                "type": "string"
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "type": "object"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "type": "array"
+        },
+        "fieldName": {
+          "description": "主表上的网格字典触发字段。",
+          "type": "string"
+        },
+        "formDefId": {
+          "description": "现有表单模型 ID。",
+          "type": "string"
+        },
+        "multiple": {
+          "description": "默认 false。true 为 PC 子表多选，写入受管表单事件。",
+          "type": "boolean"
+        },
+        "pageSize": {
+          "description": "每页行数，默认 10。",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sourceBo": {
+          "description": "同应用本地业务 BO 完整表名，例如 BO_EU_CATEGORY。",
+          "type": "string"
+        },
+        "targetGrid": {
+          "description": "多选必填，已绑定的 Ajax 子表 BO 全名。",
+          "type": "string"
+        },
+        "title": {
+          "description": "字典标题，默认使用触发字段的 BO 标题。",
+          "type": "string"
+        },
+        "uniqueField": {
+          "description": "多选必填，已映射的源 TEXT 唯一键，按其子表目标值去重。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formDefId",
+        "fieldName",
+        "sourceBo",
+        "columns"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "type": "string"
+        },
+        "created": {
+          "type": "boolean"
+        },
+        "dictionaryId": {
+          "type": "string"
+        },
+        "dictionaryName": {
+          "type": "string"
+        },
+        "fieldName": {
+          "type": "string"
+        },
+        "formDefId": {
+          "type": "string"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "pageSize": {
+          "type": "integer"
+        },
+        "scriptsChanged": {
+          "type": "boolean"
+        },
+        "sourceBo": {
+          "type": "string"
+        },
+        "targetGrid": {
+          "type": "string"
+        },
+        "uniqueField": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dictionaryName",
+        "created"
+      ],
+      "type": "object"
+    }
+  },
+  "form_source": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "description": "read=读源码；save=存源码；add_subgrid=挂子表（默认建成 ajax 子表，即 7.x 的编辑子表）；remove_subgrid=移除子表；set_subgrid_type=把已有子表改为 ajax 子表。",
+          "enum": [
+            "read",
+            "save",
+            "add_subgrid",
+            "remove_subgrid",
+            "set_subgrid_type"
+          ],
+          "type": "string"
+        },
+        "clientType": {
+          "description": "终端类型，默认 pc。",
+          "enum": [
+            "pc",
+            "mobile"
+          ],
+          "type": "string"
+        },
+        "content": {
+          "description": "action=save 的源码明文。注意：平台 XSS 过滤器会剥离其中的 <script>，要保留脚本请改用 contentBase64。",
+          "type": "string"
+        },
+        "contentBase64": {
+          "description": "action=save 的源码，Base64(UTF-8) 编码。推荐用这个：可绕过平台 XSS 过滤，完整保留 <script> 标签与 eval 等关键字。",
+          "type": "string"
+        },
+        "formDefId": {
+          "description": "表单模型 ID。",
+          "type": "string"
+        },
+        "formItemDefId": {
+          "description": "remove_subgrid / set_subgrid_type 时必填：子表 formItem 的 id。",
+          "type": "string"
+        },
+        "pageSize": {
+          "description": "add_subgrid 新建 Ajax 子表时指定每页记录数，省略为 0。已有分页不同则拒绝覆盖。",
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "subBoId": {
+          "description": "add_subgrid 时必填：子表 BO 的 modelId。",
+          "type": "string"
+        },
+        "subBoName": {
+          "description": "add_subgrid：子表实体名，如 BO_EU_XXX_SUB。",
+          "type": "string"
+        },
+        "subBoTitle": {
+          "description": "add_subgrid：子表标题。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "formDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "bytes": {
+          "type": "integer"
+        },
+        "categoryName": {
+          "type": "string"
+        },
+        "clientType": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "contentFormatNote": {
+          "type": "string"
+        },
+        "formDefId": {
+          "type": "string"
+        },
+        "formItemDefId": {
+          "type": "string"
+        },
+        "formTitle": {
+          "type": "string"
+        },
+        "saved": {
+          "type": "boolean"
+        },
+        "templateFileName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "formDefId"
+      ],
+      "type": "object"
+    }
+  },
+  "get_process_status": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "includeComments": {
+          "description": "默认 false。具备实例读取权限的系统管理员可按任务 ID 核对正式审批意见，最多 100 条。",
+          "type": "boolean"
+        },
+        "includeTaskHistory": {
+          "description": "默认关闭，有实例访问权的管理员可回读最多100条活动任务和最近100条历史任务。信号捕获返回 signalName、correlatedToInstance。",
+          "type": "boolean"
+        },
+        "processInstanceId": {
+          "description": "instance.start 返回的实例 ID。",
+          "type": "string"
+        },
+        "undoTaskId": {
+          "description": "可选，本人已办任务 ID。只读核对 SDK 是否允许收回。",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "processInstanceId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "activeTaskCount": {
+          "type": "integer"
+        },
+        "activeTasks": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "activeTasksTruncated": {
+          "type": "boolean"
+        },
+        "businessKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cachedDefinition": {
+          "description": "运行时缓存中的关键定义字段，用于诊断建模与缓存不一致。",
+          "type": "object"
+        },
+        "commentCount": {
+          "type": "integer"
+        },
+        "comments": {
+          "items": {
+            "properties": {
+              "actionName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "activityName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createDate": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createUser": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "departmentName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "message": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "taskInstanceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "commentsTruncated": {
+          "type": "boolean"
+        },
+        "controlState": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "createTime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endTime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ended": {
+          "type": "boolean"
+        },
+        "exception": {
+          "type": "boolean"
+        },
+        "overtime": {
+          "type": "boolean"
+        },
+        "processDefinitionId": {
+          "type": "string"
+        },
+        "processDefinitionVersionId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "processInstanceId": {
+          "type": "string"
+        },
+        "startTime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started": {
+          "type": "boolean"
+        },
+        "taskHistory": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "taskHistoryTruncated": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trackDiagramType": {
+          "description": "运行时缓存里的跟踪图类型；空串会导致流程跟踪页打不开。",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "undoAllowed": {
+          "type": "boolean"
+        },
+        "undoReason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "processInstanceId",
+        "ended",
+        "activeTaskCount"
+      ],
+      "type": "object"
+    }
+  },
+  "grant_start_permission": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "应用 ID，如 com.example.app。",
+          "type": "string"
+        },
+        "categoryName": {
+          "description": "权限组分类，默认「系统」。",
+          "type": "string"
+        },
+        "processDefId": {
+          "description": "流程定义 ID。",
+          "type": "string"
+        },
+        "securityGroupIds": {
+          "description": "权限组 ID 列表。留空则自动授予「管理员组」。",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "appId",
+        "processDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "acList": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "granted": {
+          "type": "boolean"
+        },
+        "processDefId": {
+          "type": "string"
+        },
+        "resourceType": {
+          "type": "string"
+        },
+        "securityGroupIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "securityGroups": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "processDefId",
+        "granted"
+      ],
+      "type": "object"
+    }
+  },
+  "list_my_tasks": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "includeClaimable": {
+          "description": "同时查询当前账号可认领的共享任务，默认关闭。",
+          "type": "boolean"
+        },
+        "includeDelegated": {
+          "description": "按当前账户同时查询可代理任务，默认关闭。",
+          "type": "boolean"
+        },
+        "page": {
+          "description": "页码，从 1 开始。",
+          "type": "integer"
+        },
+        "pageSize": {
+          "description": "每页条数，默认 20。",
+          "type": "integer"
+        },
+        "processInstanceId": {
+          "description": "只看某个流程实例的待办。留空列出全部。",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "items": {
+          "items": {
+            "properties": {
+              "activityDefinitionId": {
+                "type": "string"
+              },
+              "activityType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "beginTime": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "claimResourceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "claimType": {
+                "type": "integer"
+              },
+              "controlState": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "delegateUser": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dueTime": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formSummary": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "parentTaskInstanceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "processDefinitionId": {
+                "type": "string"
+              },
+              "processInstanceId": {
+                "type": "string"
+              },
+              "read": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "integer"
+              },
+              "target": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "taskInstanceId": {
+                "type": "string"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "items"
+      ],
+      "type": "object"
+    }
+  },
+  "list_process_versions": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "processDefId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "processDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "appId": {
+          "type": "string"
+        },
+        "draftIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "maxVersionNo": {
+          "type": "integer"
+        },
+        "processGroupId": {
+          "type": "string"
+        },
+        "runningProcessDefId": {
+          "type": "string"
+        },
+        "versionId": {
+          "type": "string"
+        },
+        "versions": {
+          "items": {
+            "properties": {
+              "processDefId": {
+                "type": "string"
+              },
+              "versionNo": {
+                "type": "integer"
+              },
+              "versionStatus": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "appId",
+        "versionId",
+        "processGroupId",
+        "runningProcessDefId",
+        "maxVersionNo",
+        "draftIds",
+        "versions"
+      ],
+      "type": "object"
+    }
+  },
+  "model_apply": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmToken": {
+          "description": "计划要求确认时传 model.plan 返回的令牌。",
+          "type": "string"
+        },
+        "planId": {
+          "description": "model.plan 返回的计划 ID。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "planId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "boAction": {
+          "type": "string"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "modelType": {
+          "type": "string"
+        },
+        "models": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "planId": {
+          "type": "string"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "saved": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "verifiedAt": {
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "planId",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "model_discover": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "modelId": {
+          "description": "模型 ID。BO 也接受实体名。",
+          "type": "string"
+        },
+        "modelType": {
+          "enum": [
+            "BO",
+            "FORM",
+            "PROCESS",
+            "DW"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "modelType",
+        "modelId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "checksum": {
+          "type": "string"
+        },
+        "content": {
+          "type": "object"
+        },
+        "contentFormatNote": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "modelName": {
+          "type": "string"
+        },
+        "modelType": {
+          "type": "string"
+        },
+        "readAt": {
+          "type": "string"
+        },
+        "relatedModels": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "modelType",
+        "modelId",
+        "format",
+        "checksum"
+      ],
+      "type": "object"
+    }
+  },
+  "model_impact": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "boName": {
+          "description": "已有 BO 完整实体名，如 BO_EU_F63TIER_MAIN",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "fieldName": {
+          "description": "可选单字段名。省略时按整个 BO 查。字段不存在时返回 fieldExists=false，请核对拼写或拟新增列。",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "boName"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "constraints": {
+          "description": "配置中明确匹配的 BO 主外键关联",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "coverage": {
+          "description": "扫描范围、未覆盖项和限制，不保证动态依赖完整",
+          "type": "object"
+        },
+        "forms": {
+          "description": "绑定和间接使用的表单。references 为配置引用，review 为文本线索",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "processes": {
+          "description": "相关流程各版本、节点权限、条件、待复核事件及未办结数",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "review": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "description": "相关对象数、条件和权限条目数、需复核的事件挂载数",
+          "type": "object"
+        },
+        "target": {
+          "type": "object"
+        },
+        "windows": {
+          "description": "直接以目标 BO 为数据源的窗口及相关列和筛选",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "target",
+        "forms",
+        "processes",
+        "windows",
+        "review",
+        "coverage",
+        "constraints",
+        "summary"
+      ],
+      "type": "object"
+    }
+  },
+  "model_list": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "description": "应用 ID。留空表示全部应用。",
+          "type": "string"
+        },
+        "modelType": {
+          "description": "模型类型。留空表示三类都列。",
+          "enum": [
+            "BO",
+            "FORM",
+            "PROCESS",
+            "DW"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "models": {
+          "items": {
+            "properties": {
+              "appId": {
+                "type": "string"
+              },
+              "categoryName": {
+                "type": "string"
+              },
+              "modelId": {
+                "type": "string"
+              },
+              "modelType": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "updateTime": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "count",
+        "models"
+      ],
+      "type": "object"
+    }
+  },
+  "model_plan": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "desiredContent": {
+          "description": "DW 6.3GA：UPDATE 传原 dwViewId 作为 modelId，可只传 columns、rangeField 或 sort。CREATE 可省略 modelId/operation；普通报表 {formId}，流程视图 {processDefId}。可选 title, categoryName, columns[], rangeField, sort:{field,direction}, finishedOnly, instanceIds[]。BO TABLE:{appId,name,title,fields[]}；BO VIEW CREATE:{appId,name,title,categoryName,entityType:VIEW,viewSql}，本地COMMON视图字段从SQL自动推导，UPDATE可只传{viewSql}，不传fields；FORM CREATE:{appId,title,boName,fields[]}；6.3GA FORM UPDATE 使用已有 modelId，desiredContent 可只传 {fields:[{name,title}]} 或 {layoutColumns:2}；clientType 默认 pc，移动端可改字段标题。PROCESS:{appId,title,tasks[]}。tasks 每项 {title,route?,sign?,loopCardinality?,completionCondition?,formId?,branch?}；sign=parallel(并签)|sequential(串签)；branch={type:exclusive|inclusive|parallel,paths:[{label,condition?,tasks[]}]}；condition={scope:BO_DATA|PROCESS_INST_DATA|TASK_INST_DATA|USER_COMMENT,field,op,value,boName}。 6.3GA PC已有表单UPDATE用scriptPatch增量改事件、layoutRows重排。PROCESS tasks[].formPermissions:{readonly:true}整表只读，或{grids:[{boName,add,remove,reference?,saveMainBeforeAdd?,copy?,importExcel?,exportExcel?}]}控制操作；保留fieldPermissions原生字段权限。 人工节点 fieldAccess.editable 列出可编辑的主字段或子表BO名.列名，其余只读，可选 hidden，与 fieldPermissions 互斥。管理员可配 executionListeners，每种事件最多一次。 6.3GA BO fields[].addressPicker 用 type=user 或 dept 配置人员和部门，单选默认，current 为当前账号或所在部门。PROCESS route={type:formUser,field:主表单选人员字段}，从已保存UID取参与者。 6.3GA 本地 BO 的 fields[].attachment 配置附件，默认单文件、每个 10 MiB。 6.3GA 本地 BO fields[].choice 可选静态、基础字典或同应用目录表数据源。",
+          "properties": {
+            "addFields": {
+              "description": "PC FORM UPDATE 新增可显示主表文本、数值或基础字典单选列，同时传完整 layoutRows。",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 40,
+              "minItems": 1,
+              "type": "array"
+            },
+            "allowProcessRevocation": {
+              "description": "6.3GA PROCESS CREATE 开启发起人撤销流程，退回填报。",
+              "type": "boolean"
+            },
+            "allowTaskUndo": {
+              "description": "6.3GA PROCESS CREATE 开启提交人收回已办任务。",
+              "type": "boolean"
+            },
+            "behaviorPatch": {
+              "additionalProperties": false,
+              "description": "6.3GA PC FORM UPDATE 单独传。when.field 为主表文本或单选下拉，equals 用实际存储值。then/else 按字段名数组配置。显隐、必填和只读生成原生规则，clear 仅在切换分支时清空普通文本框。",
+              "properties": {
+                "else": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "clear": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "hide": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "readonly": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "required": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "show": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                "then": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "clear": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "hide": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "readonly": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "required": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "show": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                "when": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "equals": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "equals"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "when",
+                "then"
+              ],
+              "type": "object"
+            },
+            "fields": {
+              "items": {
+                "properties": {
+                  "addressPicker": {
+                    "additionalProperties": false,
+                    "description": "仅 BO 的 TEXT 字段。默认单选，人员存 UID，部门存 DEPTID。可选映射填入同 BO 的其他 TEXT 字段。",
+                    "properties": {
+                      "current": {
+                        "type": "boolean"
+                      },
+                      "deptIdField": {
+                        "type": "string"
+                      },
+                      "deptNameField": {
+                        "type": "string"
+                      },
+                      "multiple": {
+                        "type": "boolean"
+                      },
+                      "nameField": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "user",
+                          "dept"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "attachment": {
+                    "additionalProperties": false,
+                    "description": "6.3 PC 普通附件，主子表使用相同字段定义。新建默认 1 个，每个 10 MiB，扩展名省略沿用平台限制。已有普通字段不能直接转附件。",
+                    "properties": {
+                      "extensions": {
+                        "description": "例如 [\"pdf\",\"txt\"]，不带点。",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "maxFiles": {
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "maxSizeMB": {
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "choice": {
+                    "additionalProperties": false,
+                    "description": "6.3GA PC，默认 select。options、dictKey、sourceBo 三选一。sourceBo 配 codeField、labelField，可选父字段 parent 与目录分类列 parentField。",
+                    "properties": {
+                      "codeField": {
+                        "type": "string"
+                      },
+                      "dictKey": {
+                        "type": "string"
+                      },
+                      "labelField": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "code": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "label"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "parent": {
+                        "type": "string"
+                      },
+                      "parentField": {
+                        "type": "string"
+                      },
+                      "sourceBo": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "select",
+                          "radio",
+                          "checkbox"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "insertApproval": {
+              "additionalProperties": false,
+              "description": "PROCESS UPDATE DRAFT 单独传。横向单线同表单，后接只读人工任务。固定加审传 title、uid。按金额逐级加审传 amountField、tiers，每档达到下限就依次办理。",
+              "properties": {
+                "afterTaskId": {
+                  "type": "string"
+                },
+                "amountField": {
+                  "description": "主表数值字段名",
+                  "type": "string"
+                },
+                "tiers": {
+                  "description": "1 至 5 档，下限严格递增，正十进制字符串，最多两位小数，单位与字段相同。",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "minAmount": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "uid": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "minAmount",
+                      "title",
+                      "uid"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "afterTaskId"
+              ],
+              "type": "object"
+            },
+            "layoutRows": {
+              "description": "6.3GA PC FORM UPDATE，二维数组列出全部主表业务字段名，每行1至3个，短行末字段跨列；与layoutColumns互斥。",
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 3,
+                "minItems": 1,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "normalEndOnly": {
+              "description": "DW CREATE 已办结流程视图仅取正常结束实例",
+              "type": "boolean"
+            },
+            "processListeners": {
+              "description": "管理员在流程定义上注册的生命周期事件。",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "clazz": {
+                    "type": "string"
+                  },
+                  "event": {
+                    "enum": [
+                      "PROCESS_AFTER_RESTART",
+                      "PROCESS_AFTER_TERMINATE",
+                      "PROCESS_AFTER_COMPLETE"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event",
+                  "clazz"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 1,
+              "type": "array"
+            },
+            "requiredValueField": {
+              "description": "DW CREATE 仅保留该可见文本列已填写的记录",
+              "type": "string"
+            },
+            "rulePatch": {
+              "additionalProperties": false,
+              "description": "6.3GA PC FORM UPDATE 单独追加规则。boName 默认主表。条件用 when，同行加减乘用 left/right，主表 sum 用 sourceBo/field。",
+              "properties": {
+                "add": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "enum": [
+                          "hide",
+                          "required",
+                          "readonly",
+                          "add",
+                          "subtract",
+                          "multiply",
+                          "sum"
+                        ],
+                        "type": "string"
+                      },
+                      "left": {
+                        "type": "string"
+                      },
+                      "right": {
+                        "type": "string"
+                      },
+                      "sourceBo": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
+                      },
+                      "tip": {
+                        "type": "string"
+                      },
+                      "when": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "field": {
+                              "type": "string"
+                            },
+                            "op": {
+                              "enum": [
+                                "=",
+                                "!=",
+                                ">",
+                                ">=",
+                                "<",
+                                "<="
+                              ],
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "field",
+                            "value"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 10,
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "target"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 40,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "boName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "add"
+              ],
+              "type": "object"
+            },
+            "scriptPatch": {
+              "additionalProperties": false,
+              "description": "6.3GA PC FORM UPDATE。新脚本需id/action/code，target默认FORM；字段指定fieldName，Ajax子表指定boName，列两者都传。只改code保留原目标，删除用removeIds。formSave同步return false阻止。",
+              "properties": {
+                "removeIds": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                "upsert": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "description": "FORM load（原生加载）/formSave/auditMenuChange；FIELD change/input/focus/blur/keydown/click；Ajax GRID GridReadyEvent/load/refresh/rowsinserted/rowremoved/saveafter/rowselect等；GRID_FIELD beforeedit/afteredit/cellclick/celleditkeydown。",
+                        "type": "string"
+                      },
+                      "code": {
+                        "maxLength": 30000,
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "boName": {
+                            "type": "string"
+                          },
+                          "fieldName": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "enum": [
+                              "FORM",
+                              "FIELD",
+                              "GRID",
+                              "GRID_FIELD"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                }
+              },
+              "type": "object"
+            },
+            "scripts": {
+              "description": "替换全部MCP受管脚本，[]清空受管区，手写脚本保留。与scriptPatch互斥。",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "action": {
+                    "description": "FORM load（原生加载）/formSave/auditMenuChange；FIELD change/input/focus/blur/keydown/click；Ajax GRID GridReadyEvent/load/refresh/rowsinserted/rowremoved/saveafter/rowselect等；GRID_FIELD beforeedit/afteredit/cellclick/celleditkeydown。",
+                    "type": "string"
+                  },
+                  "code": {
+                    "maxLength": 30000,
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "boName": {
+                        "type": "string"
+                      },
+                      "fieldName": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "enum": [
+                          "FORM",
+                          "FIELD",
+                          "GRID",
+                          "GRID_FIELD"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "id",
+                  "action",
+                  "code"
+                ],
+                "type": "object"
+              },
+              "maxItems": 100,
+              "type": "array"
+            },
+            "sumFields": {
+              "description": "6.3GA DW CREATE 合计列名，仅可见数值字段",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "tasks": {
+              "items": {
+                "properties": {
+                  "branch": {
+                    "description": "人工任务完成后分流。排他和包容可在路径内的人工节点再嵌套一层条件网关。parallel 至少两条无条件路径。",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "paths": {
+                        "items": {
+                          "properties": {
+                            "condition": {
+                              "description": "BO_DATA 传 boName、field、op 和字符串 value。USER_COMMENT 只需 field 填当前节点菜单名。",
+                              "properties": {
+                                "boName": {
+                                  "type": "string"
+                                },
+                                "field": {
+                                  "type": "string"
+                                },
+                                "fieldTitle": {
+                                  "type": "string"
+                                },
+                                "op": {
+                                  "type": "string"
+                                },
+                                "scope": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "field"
+                              ],
+                              "type": "object"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "tasks": {
+                              "items": {
+                                "properties": {
+                                  "branch": {
+                                    "description": "排他或包容路径内嵌套一层 exclusive 或 inclusive，与外层使用相同 paths 格式。",
+                                    "type": "object"
+                                  },
+                                  "branchReturn": {
+                                    "description": "单组并行路径内退回起草，清理其他分支任务与汇聚记录。各节点固定一人。",
+                                    "enum": [
+                                      "start"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "menuActions": {
+                                    "description": "嵌套网关的当前任务审核菜单。",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "signalWait": {
+                                    "additionalProperties": false,
+                                    "description": "6.3GA 主线或第一层排他路径内的信号捕获。仅与 title 并列，关联当前实例，不带表单或人员。",
+                                    "properties": {
+                                      "name": {
+                                        "maxLength": 100,
+                                        "minLength": 1,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "minItems": 1,
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "tasks"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "type": {
+                        "enum": [
+                          "exclusive",
+                          "inclusive",
+                          "parallel"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "paths"
+                    ],
+                    "type": "object"
+                  },
+                  "collaboration": {
+                    "additionalProperties": false,
+                    "description": "6.3GA 人工节点显式配置协办。对象内省略的开关关闭，增减办理人限 parallel。",
+                    "properties": {
+                      "addSign": {
+                        "type": "boolean"
+                      },
+                      "manageParticipants": {
+                        "type": "boolean"
+                      },
+                      "transfer": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "completionCondition": {
+                    "description": "并签完成比例 (0,1]。0.01 任一人办完。普通比例需超过阈值或全员完成，四人 50% 需三人。",
+                    "type": "number"
+                  },
+                  "executionListeners": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "clazz": {
+                          "description": "已部署的节点事件 Java 完整类名",
+                          "type": "string"
+                        },
+                        "event": {
+                          "enum": [
+                            "TASK_BEFORE_COMPLETE",
+                            "FORM_GRID_FILTER",
+                            "FORM_BEFORE_SAVE",
+                            "TASK_AFTER_UNDO",
+                            "TASK_AFTER_COMPLETE"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "event",
+                        "clazz"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "type": "array"
+                  },
+                  "fieldAccess": {
+                    "additionalProperties": false,
+                    "description": "使用时列全可编辑字段，其余只读。主字段如 TITLE，子表列如 BO_EU_ITEM.AMOUNT。",
+                    "properties": {
+                      "editable": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "hidden": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "editable"
+                    ],
+                    "type": "object"
+                  },
+                  "firstReceive": {
+                    "description": "6.3GA 个人抢先接收，需固定多人并签。",
+                    "type": "boolean"
+                  },
+                  "formPermissions": {
+                    "additionalProperties": false,
+                    "description": "6.3GA 节点表单权限，grids 按子表 BO 名定位。copy/importExcel 另需 add=true。",
+                    "properties": {
+                      "grids": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "add": {
+                              "type": "boolean"
+                            },
+                            "boName": {
+                              "type": "string"
+                            },
+                            "copy": {
+                              "type": "boolean"
+                            },
+                            "exportExcel": {
+                              "type": "boolean"
+                            },
+                            "importExcel": {
+                              "type": "boolean"
+                            },
+                            "reference": {
+                              "type": "boolean"
+                            },
+                            "remove": {
+                              "type": "boolean"
+                            },
+                            "saveMainBeforeAdd": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "boName"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "readonly": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "menuActions": {
+                    "description": "分流前节点的具名提交菜单，首项默认。USER_COMMENT 用 field 引用同节点菜单名。",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "parallelReturn": {
+                    "description": "全员固定并签的退回申请菜单，回到起草节点。",
+                    "enum": [
+                      "start"
+                    ],
+                    "type": "string"
+                  },
+                  "returnAction": {
+                    "additionalProperties": false,
+                    "description": "6.3GA 顺序人工节点追加退回菜单。空对象退上一步。target 为前序唯一节点标题，默认沿线重审，resume=true 补正后直接回本节点。办理时 outcome 用菜单名，并填 comment。",
+                    "properties": {
+                      "name": {
+                        "maxLength": 40,
+                        "type": "string"
+                      },
+                      "resume": {
+                        "type": "boolean"
+                      },
+                      "target": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "route": {
+                    "description": "formUser 用 field，fixedUsers 用 users 数组，claimRole 用 roleId 指定共享角色，须启用角色认领。",
+                    "type": "object"
+                  },
+                  "signalWait": {
+                    "additionalProperties": false,
+                    "description": "6.3GA 主线或第一层排他路径内的信号捕获。仅与 title 并列，关联当前实例，不带表单或人员。",
+                    "properties": {
+                      "name": {
+                        "maxLength": 100,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "terminateAction": {
+                    "additionalProperties": false,
+                    "description": "6.3GA 人工节点附加终止菜单，默认名称终止。须显式指定动作名和留言。",
+                    "properties": {
+                      "name": {
+                        "maxLength": 40,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "updateApprovalTiers": {
+              "description": "仅 PROCESS UPDATE DRAFT 独立传入。按现有分级审批任务 ID 修改下限或固定人员，或追加退回申请后重审。省略项保持原值。",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "minAmount": {
+                    "description": "同主表字段单位，正十进制字符串，最多两位小数",
+                    "type": "string"
+                  },
+                  "returnToStart": {
+                    "description": "仅可传 true，将退回申请菜单追加至现有提交菜单",
+                    "type": "boolean"
+                  },
+                  "taskId": {
+                    "type": "string"
+                  },
+                  "uid": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "taskId"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "mode": {
+          "default": "DRAFT",
+          "description": "DRAFT=保存为设计态，agent 一律用这个。注意：设计态就能启动并跑完实例（grant→instance.start→task.complete），验证『能否跑通』不需要发布。PUBLISH 仅 PROCESS 可用，会把流程置为运行版、对已授权用户可见可发起且无法转回设计态——是否切换由用户决定，不自行使用。",
+          "enum": [
+            "DRAFT",
+            "PUBLISH"
+          ],
+          "type": "string"
+        },
+        "modelId": {
+          "description": "BO、FORM、PROCESS 和 DW UPDATE 必填。DW CREATE 可省略。",
+          "type": "string"
+        },
+        "modelType": {
+          "enum": [
+            "BO",
+            "FORM",
+            "PROCESS",
+            "DW"
+          ],
+          "type": "string"
+        },
+        "operation": {
+          "description": "DW 省略时为 CREATE；其他类型省略时为 UPDATE。",
+          "enum": [
+            "CREATE",
+            "UPDATE",
+            "DELETE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "modelType"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "applySupported": {
+          "type": "boolean"
+        },
+        "baseChecksum": {
+          "type": "string"
+        },
+        "baseVersion": {
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "confirmToken": {
+          "type": "string"
+        },
+        "desiredChecksum": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "object"
+        },
+        "joint": {
+          "description": "FORM 计划的 Form/BO 联合计划：baseSnapshots/desiredSnapshots/changes(带 modelType)/references/impact。",
+          "type": "object"
+        },
+        "modelId": {
+          "description": "BO、FORM、PROCESS 和 DW UPDATE 必填。DW CREATE 可省略。",
+          "type": "string"
+        },
+        "modelType": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "planId": {
+          "type": "string"
+        },
+        "requiresConfirmation": {
+          "type": "boolean"
+        },
+        "resolvedContent": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "planId",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "model_validate": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "planId": {
+          "description": "model.plan 返回的计划 ID。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "planId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "baseChecksum": {
+          "type": "string"
+        },
+        "currentChecksum": {
+          "type": "string"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "planId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "verifiedAt": {
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "planId",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "org_bootstrap": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "companyName": {
+          "description": "公司名，默认「测试公司」。",
+          "type": "string"
+        },
+        "deptName": {
+          "description": "部门名，默认「财务部」。",
+          "type": "string"
+        },
+        "roleCategory": {
+          "description": "角色分类，默认「未分类」。",
+          "type": "string"
+        },
+        "roleName": {
+          "description": "角色名，默认「普通员工」。createUser 的 roleId 必须指向真实角色。",
+          "type": "string"
+        },
+        "users": {
+          "description": "要创建的用户列表。",
+          "items": {
+            "properties": {
+              "name": {
+                "description": "姓名，默认同账号。",
+                "type": "string"
+              },
+              "uid": {
+                "description": "账号，如 zhangsan。",
+                "type": "string"
+              }
+            },
+            "required": [
+              "uid"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "companyId": {
+          "type": "string"
+        },
+        "deptId": {
+          "type": "string"
+        },
+        "roleId": {
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "users": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "companyId",
+        "deptId"
+      ],
+      "type": "object"
+    }
+  },
+  "org_create_department": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "companyId": {
+          "description": "已有公司 ID。",
+          "type": "string"
+        },
+        "deptName": {
+          "description": "部门名称。",
+          "type": "string"
+        },
+        "parentDeptId": {
+          "description": "同一公司下的上级部门 ID。省略时创建公司直属部门。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "companyId",
+        "deptName"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "companyId": {
+          "type": "string"
+        },
+        "created": {
+          "type": "boolean"
+        },
+        "deptId": {
+          "type": "string"
+        },
+        "deptName": {
+          "type": "string"
+        },
+        "parentDeptId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "deptId",
+        "deptName",
+        "companyId",
+        "parentDeptId",
+        "created"
+      ],
+      "type": "object"
+    }
+  },
+  "org_create_role": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "roleCategory": {
+          "description": "角色分类，默认未分类。",
+          "type": "string"
+        },
+        "roleName": {
+          "description": "角色名称。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "roleName"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "created": {
+          "type": "boolean"
+        },
+        "roleCategory": {
+          "type": "string"
+        },
+        "roleId": {
+          "type": "string"
+        },
+        "roleName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "roleId",
+        "roleName",
+        "roleCategory",
+        "created"
+      ],
+      "type": "object"
+    }
+  },
+  "org_create_user": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "deptId": {
+          "description": "已有且启用的部门 ID。",
+          "type": "string"
+        },
+        "name": {
+          "description": "姓名，新建时默认同账号。",
+          "type": "string"
+        },
+        "roleId": {
+          "description": "已有角色 ID。",
+          "type": "string"
+        },
+        "uid": {
+          "description": "新账号的登录名。",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid",
+        "deptId",
+        "roleId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "created": {
+          "type": "boolean"
+        },
+        "deptId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "roleId": {
+          "type": "string"
+        },
+        "uid": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "deptId",
+        "roleId",
+        "created"
+      ],
+      "type": "object"
+    }
+  },
+  "revoke_process": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedActiveTaskId": {
+          "description": "刚核对的当前唯一活动任务 ID，状态变化后拒绝。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "processInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "processInstanceId",
+        "expectedActiveTaskId",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "activityDefinitionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "previousActiveTaskId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "processInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "processInstanceId",
+        "previousActiveTaskId",
+        "taskInstanceId",
+        "activityDefinitionId"
+      ],
+      "type": "object"
+    }
+  },
+  "start_process_instance": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "asUser": {
+          "description": "以指定用户身份发起（默认当前登录用户）。测 deptLeader 这类按发起人部门解析的路由时必须换人。",
+          "type": "string"
+        },
+        "businessKey": {
+          "description": "业务主键，便于外部系统反查。",
+          "type": "string"
+        },
+        "processDefId": {
+          "description": "已发布的流程定义 ID。",
+          "type": "string"
+        },
+        "title": {
+          "description": "实例标题，默认取流程名。",
+          "type": "string"
+        },
+        "variables": {
+          "description": "流程变量，写入实例上下文。",
+          "type": "object"
+        }
+      },
+      "required": [
+        "processDefId"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "businessKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "processDefId": {
+          "type": "string"
+        },
+        "processInstanceId": {
+          "type": "string"
+        },
+        "starter": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "properties": {
+              "activityDefinitionId": {
+                "type": "string"
+              },
+              "beginTime": {
+                "type": "string"
+              },
+              "state": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "string"
+              },
+              "taskInstanceId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "processInstanceId",
+        "tasks"
+      ],
+      "type": "object"
+    }
+  },
+  "undo_task": {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedActiveTaskId": {
+          "description": "刚核对的当前唯一活动任务 ID，状态变化后拒绝。",
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "taskInstanceId",
+        "expectedActiveTaskId",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "activityDefinitionId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "previousActiveTaskId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "processInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "taskInstanceId": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "processInstanceId",
+        "previousActiveTaskId",
+        "taskInstanceId",
+        "activityDefinitionId"
+      ],
+      "type": "object"
+    }
+  }
+}

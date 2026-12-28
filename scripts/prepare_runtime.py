@@ -12,9 +12,9 @@ import tempfile
 from zipfile import ZipFile
 
 REPO = 'waywayxia/aws-bpm-platform-mcp'
-TAG = 'v0.1.17'
+TAG = 'v0.1.18'
 ASSET = f'aws-bpm-platform-mcp-7.1ga-macos-{TAG}.zip'
-SHA256 = '6534cadb40f9aee11a937e2f8f7824789c31cedc8a6853b4e68eed718139b805'
+SHA256 = '234445bf90e19bf9b26b8a3d56fdac55c90a1d915bc5dae692c15797aea1c9a1'
 NAME = 'aws-bpm-platform-mcp'
 DEFAULT = Path.home()/'.local/share/aws-bpm-platform'/TAG/NAME
 
@@ -41,6 +41,7 @@ def unpack(archive, dest):
             p.chmod(0o700 if p.suffix == '.command' else 0o600)
     expected = Path(__file__).resolve().parents[1]/'references/7ga/tools.json'
     ensure(json.loads(expected.read_text(encoding='utf8')) == json.loads((dest/'contracts/aws7.json').read_text(encoding='utf8')), 'CONTRACT_MISMATCH')
+    ensure(json.loads(expected.with_name('schemas.json').read_text(encoding='utf8')) == json.loads((dest/'contracts/aws7-schemas.json').read_text(encoding='utf8')), 'SCHEMA_MISMATCH')
 
 
 def command(args, code, cwd):
