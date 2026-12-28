@@ -1,7 +1,7 @@
 ---
 name: aws-bpm-platform
 metadata:
-  version: "0.3.15"
+  version: "0.3.16"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
@@ -20,13 +20,12 @@ description: >-
 - 需要安装、升级或诊断本机连接时，先按[环境检查](references/runtime.md#本机环境检查)运行 [check_environment.py](scripts/check_environment.py)。离线问答不触发登录。
 - 已确认是本机 7.1GA 且用户要求准备运行环境时，按[自动准备](references/runtime.md#自动准备运行包)核验固定版本后运行 [prepare_runtime.py](scripts/prepare_runtime.py)。按[实例身份](references/runtime.md#选择实例身份)区分只读、建模与普通办理，切勿把管理员登录带入普通进程。
 - 7.1GA 多人测试先按[待办与角色核对](references/runtime.md#按本人待办选择连接)确认当前实例、账号和节点。只有唯一匹配且已获授权时使用对应连接，不能把推荐结果当作提交指令。
-- 7.1GA 新建独立测试业务应用时，先看[业务交付脚手架](references/runtime.md#新建独立业务应用)。用 `templates` 区分单表、主子表、金额分级、动态派单、主管审批、合同会签与年度预算模板，查重并核对小组与作用域，再按获准范围逐步交付。历史项目只读核对。
 - 未连接时交付设计和待验证步骤。连接时先查状态、工具名、参数 Schema、作用域，再按任务选用对应只读、业务、建模或应用管理连接。
 - Java 应用提供服务端实现。不要从参考文档中拷贝历史应用 ID、账号、会话、主机或测试单号。脚本或运行包缺失时先说明依赖，不能凭 Skill 中的示例断言已部署。
 - 原项目有 `AGENTS.md` 时遵循项目约定。只更新用户授权维护的源文档；不要写入安装后的 Skill 副本。
 
-- 7.1GA 动态责任子表用 plan-roster，固定双人清单用 plan-rollup，见[采购需求配置](references/runtime.md#可配置总分总)。
-- 7.1GA 预算巡检用 `budget_rollup_scan`，单计划状态查询使用单独绑定预算应用的 `budget_rollup_status`，按[运行指引](references/runtime.md#新建独立业务应用)核查，受控补偿使用单独的预览和执行入口，禁止自动重放。
+
+用户需要业务示例时参阅[可选交付模板](references/runtime.md#新建独立业务应用)。缺少示例不影响日常平台连接。独立应用的补偿写入须先预览并确认，禁止自动重放。
 
 ## Purpose
 

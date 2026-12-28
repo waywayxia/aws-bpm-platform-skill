@@ -2,16 +2,18 @@
 
 覆盖 6.3GA 和 7.1GA 的建模、业务验收、Java 扩展和排错。先从 [Skill 入口](SKILL.md)、[分版索引](references/INDEX.md) 和 [MCP / Java 接入](references/runtime.md) 开始。参考案例中的对象标识是示例，必须从目标平台重新读取。
 
+[离线检查](scripts/check_environment.py)分开报告核心文件、通道入口与可选内容。7.1GA 核心检查通过后，按目标身份验证连接。无需创建示例业务应用。6.3GA 使用独立接入指引。
+
 ## 安装
 
-从[私有发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.15)下载 `aws-bpm-platform-skill-v0.3.15.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.16](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.16) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
+从[私有发行页](https://github.com/waywayxia/aws-bpm-platform-skill/releases/tag/v0.3.16)下载 `aws-bpm-platform-skill-v0.3.16.zip`，解压时保留 `aws-bpm-platform` 第一层目录。可配套 [MCP v0.1.17](https://github.com/waywayxia/aws-bpm-platform-mcp/releases/tag/v0.1.17) 的 7.1GA macOS 运行包。完成后按[本机环境检查](references/runtime.md#本机环境检查)确认文件、平台与通道。下方为 Git 安装方式。
 
 使用有本私有仓库读取权限的 GitHub 账号，将发布标签的内容安装到宿主技能目录中的 `aws-bpm-platform/`，确保 `SKILL.md` 位于该目录第一层。使用 Git 稀疏检出的安装器若选择 `--path .`，可能只得到根文件。推荐用以下完整检出方式，在仓库外执行。若目标存在，先比较本地改动，避免覆盖自定义内容。
 
 ```bash
 set -e
 stage=$(mktemp -d)
-git clone --depth 1 --branch v0.3.15 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
+git clone --depth 1 --branch v0.3.16 https://github.com/waywayxia/aws-bpm-platform-skill.git "$stage/repo"
 cd "$stage/repo"
 python3 scripts/validate.py
 dest="${CODEX_HOME:-$HOME/.codex}/skills/aws-bpm-platform"
@@ -25,7 +27,7 @@ python3 "$dest/scripts/validate.py"
 
 ## 一键准备本机 7.1GA 运行包
 
-在 Skill 根目录运行 `python3 scripts/prepare_runtime.py`。程序使用当前 gh 的私有仓库权限获取固定版本，校验后创建独立 Python 环境。运行包 v0.1.16 兼容已有 Java 1.0.4。后续见[分身份连接](references/runtime.md#选择实例身份)。此步骤不改宿主全局配置，不自动登录平台。
+在 Skill 根目录运行 `python3 scripts/prepare_runtime.py`。程序使用当前 gh 的私有仓库权限获取固定版本，校验后创建独立 Python 环境。运行包 v0.1.17 兼容已有 Java 1.0.4。后续见[分身份连接](references/runtime.md#选择实例身份)。此步骤不改宿主全局配置，不自动登录平台。
 
 ## 连接 Java 和 MCP
 
