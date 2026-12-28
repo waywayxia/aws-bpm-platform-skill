@@ -1,7 +1,7 @@
 ---
 name: aws-bpm-platform
 metadata:
-  version: "0.3.14"
+  version: "0.3.15"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
@@ -25,7 +25,7 @@ description: >-
 - Java 应用提供服务端实现。不要从参考文档中拷贝历史应用 ID、账号、会话、主机或测试单号。脚本或运行包缺失时先说明依赖，不能凭 Skill 中的示例断言已部署。
 - 原项目有 `AGENTS.md` 时遵循项目约定。只更新用户授权维护的源文档；不要写入安装后的 Skill 副本。
 
-- 7.1GA 单指标求和的总分总流程使用 plan-rollup，见[采购需求配置](references/runtime.md#可配置总分总)。
+- 7.1GA 动态责任子表用 plan-roster，固定双人清单用 plan-rollup，见[采购需求配置](references/runtime.md#可配置总分总)。
 - 7.1GA 预算巡检用 `budget_rollup_scan`，单计划状态查询使用单独绑定预算应用的 `budget_rollup_status`，按[运行指引](references/runtime.md#新建独立业务应用)核查，受控补偿使用单独的预览和执行入口，禁止自动重放。
 
 ## Purpose
