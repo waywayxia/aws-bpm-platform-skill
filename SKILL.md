@@ -1,7 +1,7 @@
 ---
 name: aws-bpm-platform
 metadata:
-  version: "0.3.18"
+  version: "0.3.19"
 description: >-
   Use this skill when working on 炎黄盈动 AWS PaaS BPM modeling, MCP tools,
   workflow forms, BO/DW reports, dictionaries, application lifecycle,
@@ -110,3 +110,5 @@ Every completed task should state the platform version, environment scope, measu
 - `references/63ga/` contains 6.3GA-specific reference topics.
 - `references/7ga/` contains 7.1GA-specific reference topics.
 - `references/shared/` contains cross-version and delivery topics.
+
+7.1GA 修改存量模型前先读[存量模型修改](references/runtime.md#71ga-存量模型修改)，核对服务端构建与历史基线。

@@ -14,7 +14,7 @@ def examples(*names):
 
 
 CORE = (
-    ("python/uv.lock", "python/pyproject.toml", "python/README.md", "dist/aws7/1.0.4/" + APP)
+    ("python/uv.lock", "python/pyproject.toml", "python/README.md", "dist/aws7/1.0.4/" + APP, "dist/aws7/1.0.5/" + APP)
     + examples(
         "first_install_7",
         "doctor_7",
@@ -56,7 +56,7 @@ OPTIONAL = {
         "app_lifecycle",
         "instance_7",
         "route_7",
-        "delivery_7",
+        "delivery_7", "process_drift_7",
         "budget_7",
         "budget_status_7",
         "budget_repair_7",
